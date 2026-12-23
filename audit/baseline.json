@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-12-23T03:25:01.616298+00:00",
+  "python": "3.14.5",
+  "full": true,
+  "passed": true,
+  "demo_checks": 57,
+  "functional_checks": 280,
+  "delivery_checks": {
+    "OPS": 15,
+    "REV": 15,
+    "MIX": 45
+  },
+  "research_checks": 20,
+  "catalogue_checks": 300,
+  "projection_integration": "passed",
+  "research_release": false,
+  "study": {
+    "id": "20261223T032355020503Z",
+    "human_review": "pending",
+    "release": false,
+    "comparison": "R"
+  },
+  "unittest": [
+    "Ran 400 tests in 73.847s",
+    "OK"
+  ],
+  "browser": {
+    "passed": true,
+    "offlineReviewForm": true,
+    "chrome": "159.0.8154.113",
+    "cases": [
+      "MIX-01",
+      "MIX-03",
+      "MIX-04",
+      "MIX-20",
+      "MIX-45"
+    ],
+    "viewports": [
+      1440,
+      390
+    ],
+    "timestamp": "2026-12-23T03:26:09.784Z"
+  }
+}

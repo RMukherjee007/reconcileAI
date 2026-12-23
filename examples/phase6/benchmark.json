@@ -1,0 +1,249 @@
+{
+  "quality": {
+    "rules": {
+      "recall": 1.0,
+      "counter_recall": 1.0,
+      "rr": 1.0,
+      "ndcg": 1.0
+    },
+    "keyword": {
+      "recall": 0.5,
+      "counter_recall": 0.5,
+      "rr": 0.5,
+      "ndcg": 0.5
+    },
+    "vector": {
+      "recall": 0.5625,
+      "counter_recall": 0.625,
+      "rr": 0.625,
+      "ndcg": 0.5766433990956823
+    },
+    "hybrid": {
+      "recall": 0.5625,
+      "counter_recall": 0.625,
+      "rr": 0.625,
+      "ndcg": 0.5766433990956823
+    },
+    "graph": {
+      "recall": 1.0,
+      "counter_recall": 1.0,
+      "rr": 1.0,
+      "ndcg": 1.0
+    },
+    "graph_hybrid": {
+      "recall": 1.0,
+      "counter_recall": 1.0,
+      "rr": 1.0,
+      "ndcg": 1.0
+    },
+    "temporal": {
+      "recall": 1.0,
+      "counter_recall": 1.0,
+      "rr": 1.0,
+      "ndcg": 1.0
+    },
+    "reranked": {
+      "recall": 1.0,
+      "counter_recall": 1.0,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  "k": 2,
+  "queries": 8,
+  "latency": [
+    {
+      "concurrency": 1,
+      "cache": "rebuild",
+      "attempts": 1,
+      "completed": 1,
+      "p50": {
+        "ledger": 0.103,
+        "graph": 5.604,
+        "retrieval": 4.541,
+        "total": 49.653,
+        "metadata": 1.622,
+        "model": 0.064,
+        "queue_and_http": 2.066,
+        "tokens": 5940,
+        "cost": 0
+      },
+      "p95": {
+        "ledger": 0.103,
+        "graph": 5.604,
+        "retrieval": 4.541,
+        "total": 49.653,
+        "metadata": 1.622,
+        "model": 0.064,
+        "queue_and_http": 2.066,
+        "tokens": 5940,
+        "cost": 0
+      },
+      "p99": {
+        "ledger": 0.103,
+        "graph": 5.604,
+        "retrieval": 4.541,
+        "total": 49.653,
+        "metadata": 1.622,
+        "model": 0.064,
+        "queue_and_http": 2.066,
+        "tokens": 5940,
+        "cost": 0
+      },
+      "within_budget": {
+        "metadata": true,
+        "ledger": true,
+        "graph": true,
+        "retrieval": true,
+        "total": true
+      }
+    },
+    {
+      "concurrency": 1,
+      "cache": "warm",
+      "attempts": 20,
+      "completed": 20,
+      "p50": {
+        "ledger": 0.084,
+        "graph": 5.086,
+        "retrieval": 4.671,
+        "total": 40.608,
+        "metadata": 2.16,
+        "model": 0.067,
+        "queue_and_http": 3.906,
+        "tokens": 5940,
+        "cost": 0
+      },
+      "p95": {
+        "ledger": 0.096,
+        "graph": 7.759,
+        "retrieval": 4.876,
+        "total": 51.992,
+        "metadata": 2.959,
+        "model": 0.077,
+        "queue_and_http": 5.23,
+        "tokens": 5940,
+        "cost": 0
+      },
+      "p99": {
+        "ledger": 0.097,
+        "graph": 10.532,
+        "retrieval": 4.915,
+        "total": 53.882,
+        "metadata": 3.379,
+        "model": 0.078,
+        "queue_and_http": 5.313,
+        "tokens": 5940,
+        "cost": 0
+      },
+      "within_budget": {
+        "metadata": true,
+        "ledger": true,
+        "graph": true,
+        "retrieval": true,
+        "total": true
+      }
+    },
+    {
+      "concurrency": 5,
+      "cache": "rebuild",
+      "attempts": 5,
+      "completed": 5,
+      "p50": {
+        "ledger": 0.113,
+        "graph": 4.535,
+        "retrieval": 4.4,
+        "total": 224.384,
+        "metadata": 8.562,
+        "model": 0.141,
+        "queue_and_http": 20.905,
+        "tokens": 5238,
+        "cost": 0
+      },
+      "p95": {
+        "ledger": 0.132,
+        "graph": 4.581,
+        "retrieval": 4.513,
+        "total": 239.51,
+        "metadata": 9.806,
+        "model": 0.881,
+        "queue_and_http": 25.395,
+        "tokens": 5940,
+        "cost": 0
+      },
+      "p99": {
+        "ledger": 0.132,
+        "graph": 4.581,
+        "retrieval": 4.513,
+        "total": 239.51,
+        "metadata": 9.806,
+        "model": 0.881,
+        "queue_and_http": 25.395,
+        "tokens": 5940,
+        "cost": 0
+      },
+      "within_budget": {
+        "metadata": true,
+        "ledger": true,
+        "graph": true,
+        "retrieval": true,
+        "total": true
+      }
+    },
+    {
+      "concurrency": 5,
+      "cache": "warm",
+      "attempts": 20,
+      "completed": 20,
+      "p50": {
+        "ledger": 0.105,
+        "graph": 4.055,
+        "retrieval": 4.315,
+        "total": 159.575,
+        "metadata": 7.862,
+        "model": 0.089,
+        "queue_and_http": 8.781,
+        "tokens": 5238,
+        "cost": 0
+      },
+      "p95": {
+        "ledger": 0.141,
+        "graph": 5.284,
+        "retrieval": 4.623,
+        "total": 310.246,
+        "metadata": 10.371,
+        "model": 0.296,
+        "queue_and_http": 14.569,
+        "tokens": 5940,
+        "cost": 0
+      },
+      "p99": {
+        "ledger": 0.149,
+        "graph": 5.7,
+        "retrieval": 4.662,
+        "total": 316.803,
+        "metadata": 11.356,
+        "model": 0.409,
+        "queue_and_http": 18.351,
+        "tokens": 5940,
+        "cost": 0
+      },
+      "within_budget": {
+        "metadata": true,
+        "ledger": true,
+        "graph": true,
+        "retrieval": true,
+        "total": true
+      }
+    }
+  ],
+  "targets": {
+    "metadata": 300,
+    "ledger": 500,
+    "graph": 1000,
+    "retrieval": 2000,
+    "total": 60000
+  },
+  "provider": "scripted-v1",
+  "timestamp": "2026-12-22T20:01:44.655392+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "payment": "What sum did the seller say was collected?",
+  "refund": "Was the credit successful or declined?",
+  "shipping": "Did the buyer get the package?",
+  "invoice": "What was the total on the bill?"
+}

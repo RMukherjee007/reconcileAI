@@ -1,0 +1,3268 @@
+{
+  "timestamp": "2026-12-22T20:01:44.655392+00:00",
+  "tests_run": 374,
+  "functional_checks": 280,
+  "demo_checks": 57,
+  "delivery_checks": {
+    "OPS": 15,
+    "REV": 15,
+    "MIX": 45
+  },
+  "runtime_digest": "73654c691847412307df771db9ab6bfd5d304da29b7b8b862abc4e1ecd26b162",
+  "lock_digest": "57dc7d61e1adbbfc13b4739623e287ba0ba097e3be8ca1e06e8efbf5e2a78b66",
+  "seed": 42,
+  "scenarios": {
+    "FIN-01": {
+      "scope": "Demo",
+      "fixture": "\u20b945,000 captured, \u20b94,000 and \u20b96,000 settled refunds",
+      "assertion": "Show \u20b910,000 refunded and \u20b935,000 unrefunded.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_01": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-02": {
+      "scope": "Demo",
+      "fixture": "Refund pending after submission",
+      "assertion": "List as pending, leave settled balance unchanged.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_02": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-03": {
+      "scope": "Demo",
+      "fixture": "Settled \u20b95,000 refund reversed in full",
+      "assertion": "Restore \u20b95,000 once and link both entries.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_03": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-04": {
+      "scope": "Demo",
+      "fixture": "Same processor event delivered twice",
+      "assertion": "One posting and two receipt attempts.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_04": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-05": {
+      "scope": "Demo",
+      "fixture": "Two separate captures of equal amount for one item",
+      "assertion": "Retain both IDs and flag possible duplicate charge.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_05": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-06": {
+      "scope": "Full",
+      "fixture": "Authorization expires without capture",
+      "assertion": "No captured principal or refundable amount.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_06": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-07": {
+      "scope": "Full",
+      "fixture": "Two \u20b9400 captures on \u20b91,000 authorization",
+      "assertion": "Report \u20b9800 captured and \u20b9200 unused.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_07": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-08": {
+      "scope": "Demo",
+      "fixture": "Open chargeback overlaps settled refund",
+      "assertion": "Show open exposure separately and flag overlap without subtracting it.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_08": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-09": {
+      "scope": "Demo",
+      "fixture": "Refund settles after case opening",
+      "assertion": "New snapshot reflects settlement, original totals stay frozen.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_09": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-10": {
+      "scope": "Full",
+      "fixture": "USD payment and INR refund without conversion record",
+      "assertion": "Keep amounts separate and request conversion details.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_10": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-11": {
+      "scope": "Full",
+      "fixture": "Card and wallet fund the order",
+      "assertion": "Trace each leg and its refund allocation separately.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_11": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-12": {
+      "scope": "Full",
+      "fixture": "One capture covers two items, only one disputed",
+      "assertion": "Show item value and order total separately.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_12": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-13": {
+      "scope": "Full",
+      "fixture": "Two of three returned items received",
+      "assertion": "Apply only documented settled credits to returned lines.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_13": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-14": {
+      "scope": "Full",
+      "fixture": "Fully promotional zero-value order",
+      "assertion": "Return zero principal and no ratio or division failure.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_14": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-15": {
+      "scope": "Demo",
+      "fixture": "Refunds exceed matched capture",
+      "assertion": "Expose excess and halt normal balance conclusions.",
+      "checks": {
+        "tests.test_contracts.ContractTests.test_unresolved_money": "passed",
+        "tests.test_finance.FinancialCases.test_FIN_15": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-16": {
+      "scope": "Demo",
+      "fixture": "Second dispute for same transaction and item",
+      "assertion": "Link possible overlap, preserve both cases.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_16": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-17": {
+      "scope": "Full",
+      "fixture": "Dispute reopened after closure",
+      "assertion": "Start a new revision referencing prior decision and history.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_17": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-18": {
+      "scope": "Full",
+      "fixture": "Subscription renewal contested",
+      "assertion": "Retrieve renewal, mandate and cancellation chronology.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_18": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-19": {
+      "scope": "Full",
+      "fixture": "Cancelled order dispatched in error",
+      "assertion": "Show cancellation and shipment separately, request fulfillment evidence.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_19": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-20": {
+      "scope": "Full",
+      "fixture": "Two processors disagree on settlement",
+      "assertion": "Keep source-specific states and block definitive totals.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_20": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-21": {
+      "scope": "Full",
+      "fixture": "Refund fails after pending",
+      "assertion": "No settled credit, retain failure reason.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_21": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-22": {
+      "scope": "Full",
+      "fixture": "Refund request repeated under same request key",
+      "assertion": "One request record and no duplicate financial effect.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_22": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-23": {
+      "scope": "Full",
+      "fixture": "Same event key arrives with changed amount",
+      "assertion": "Quarantine collision and preserve original amount.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_23": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-24": {
+      "scope": "Full",
+      "fixture": "Capture exceeds authorized amount without adjustment",
+      "assertion": "Flag authorization discrepancy without silently reducing capture.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_24": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-25": {
+      "scope": "Full",
+      "fixture": "Refund references missing capture",
+      "assertion": "Keep unmatched and exclude from matched totals.",
+      "checks": {
+        "tests.test_contracts.ContractTests.test_unresolved_money": "passed",
+        "tests.test_finance.FinancialCases.test_FIN_25": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-26": {
+      "scope": "Full",
+      "fixture": "Partial reversal of a settled \u20b9500 refund by \u20b9200",
+      "assertion": "Show \u20b9300 net refund.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_26": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-27": {
+      "scope": "Full",
+      "fixture": "Reversal exceeds original refund",
+      "assertion": "Flag invalid link and withhold net amount.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_27": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-28": {
+      "scope": "Full",
+      "fixture": "Final chargeback credit also references refunded line",
+      "assertion": "Reconcile unique postings and raise unresolved overlap if allocation is unknown.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_28": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-29": {
+      "scope": "Full",
+      "fixture": "Processor fee and product amount appear together",
+      "assertion": "Keep fees separate from item principal.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_29": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-30": {
+      "scope": "Full",
+      "fixture": "Three-way split of 100 minor units",
+      "assertion": "Allocations sum to 100 with deterministic remainder.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_30": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-31": {
+      "scope": "Full",
+      "fixture": "Zero-decimal currency order",
+      "assertion": "Respect currency scale across ingestion and display.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_31": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-32": {
+      "scope": "Full",
+      "fixture": "Conversion record includes rate, source and rounding",
+      "assertion": "Reproduce documented conversion and preserve both amounts.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_32": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-33": {
+      "scope": "Full",
+      "fixture": "Refund credited to a different payment leg",
+      "assertion": "Request transfer linkage before attribution.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_33": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-34": {
+      "scope": "Full",
+      "fixture": "Final capture void and refund both claim same principal",
+      "assertion": "Block double reduction and show incompatible state history.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_34": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "FIN-35": {
+      "scope": "Full",
+      "fixture": "Negative payment labelled as ordinary purchase",
+      "assertion": "Reject invalid posting and retain validation reason.",
+      "checks": {
+        "tests.test_finance.FinancialCases.test_FIN_35": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-01": {
+      "scope": "Demo",
+      "fixture": "Settlement received before its capture",
+      "assertion": "Keep pending linkage until capture arrives, then reconcile once.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_01": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-02": {
+      "scope": "Full",
+      "fixture": "Two sources use different offsets for same instant",
+      "assertion": "Normalize to same UTC instant and preserve originals.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_02": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-03": {
+      "scope": "Demo",
+      "fixture": "Event lacks occurrence time",
+      "assertion": "Mark order uncertain and do not infer chronology.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_03": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-04": {
+      "scope": "Full",
+      "fixture": "Device clock runs ahead of authoritative scan",
+      "assertion": "Flag skew and suppress unsupported ordering.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_04": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-05": {
+      "scope": "Demo",
+      "fixture": "Opposing events share a timestamp without sequence",
+      "assertion": "Represent a tie and avoid causal claims.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_05": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-06": {
+      "scope": "Full",
+      "fixture": "Document dated before its underlying order",
+      "assertion": "Flag possible backdating and preserve both dates.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_06": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-07": {
+      "scope": "Full",
+      "fixture": "Late processor notification reports old success",
+      "assertion": "Earlier view excludes notification, later view includes it.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_07": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-08": {
+      "scope": "Demo",
+      "fixture": "Jan 5 delivery recorded Jan 10, cutoff Jan 8",
+      "assertion": "No delivery evidence at Jan 8, visible at Jan 10 inclusive.",
+      "checks": {
+        "tests.test_reference.ReferenceTests.test_MIX_03": "passed",
+        "tests.test_timing.TemporalCases.test_TIM_08": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-09": {
+      "scope": "Demo",
+      "fixture": "Correction changes recorded delivery date",
+      "assertion": "Old snapshot retains old value, later snapshot links correction.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_09": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-10": {
+      "scope": "Full",
+      "fixture": "Policy changes while investigation runs",
+      "assertion": "Finish against pinned policy snapshot and flag newer version.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_10": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-11": {
+      "scope": "Full",
+      "fixture": "Evidence uploaded after closure",
+      "assertion": "Record new availability, leave closed report unchanged.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_11": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-12": {
+      "scope": "Full",
+      "fixture": "Reopen after several months",
+      "assertion": "Render old and current cutoffs with separate evidence sets.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_12": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-13": {
+      "scope": "Demo",
+      "fixture": "Future graph neighbor linked to old transaction",
+      "assertion": "Exclude its edge, node, counts and summaries from earlier view.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_13": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-14": {
+      "scope": "Full",
+      "fixture": "Repeated local hour with no offset",
+      "assertion": "Mark ambiguous time and request source offset.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_14": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-15": {
+      "scope": "Full",
+      "fixture": "Local time falls in skipped hour",
+      "assertion": "Quarantine invalid local time.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_15": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-16": {
+      "scope": "Full",
+      "fixture": "Date-only receipt and minute-level scan on same day",
+      "assertion": "Preserve precision and only assert certain order.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_16": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-17": {
+      "scope": "Full",
+      "fixture": "Two revisions share recording time",
+      "assertion": "Use committed sequence to determine visible revision.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_17": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-18": {
+      "scope": "Full",
+      "fixture": "Evidence arrives exactly at cutoff",
+      "assertion": "Include only if committed within pinned watermark.",
+      "checks": {
+        "tests.test_contracts.ContractTests.test_watermark_at_cutoff": "passed",
+        "tests.test_timing.TemporalCases.test_TIM_18": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-19": {
+      "scope": "Full",
+      "fixture": "Correction withdrawn later",
+      "assertion": "Reconstruct each revision with appropriate withdrawal marker.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_19": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-20": {
+      "scope": "Full",
+      "fixture": "Planned future delivery already recorded",
+      "assertion": "Display as scheduled, never as completed.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_20": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-21": {
+      "scope": "Full",
+      "fixture": "Event claims future completion",
+      "assertion": "Quarantine completion until timestamp is reconciled.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_21": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-22": {
+      "scope": "Full",
+      "fixture": "Late batch spans midnight in two regions",
+      "assertion": "Group by specified policy zone and retain UTC chronology.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_22": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-23": {
+      "scope": "Full",
+      "fixture": "Repeated replay with shuffled arrival list and fixed recording metadata",
+      "assertion": "Produce identical visible event set and balances.",
+      "checks": {
+        "tests.test_contracts.ContractTests.test_reproduction": "passed",
+        "tests.test_timing.TemporalCases.test_TIM_23": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-24": {
+      "scope": "Full",
+      "fixture": "Historical record has no trusted recording timestamp",
+      "assertion": "Exclude from historical evidence and flag data gap.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_24": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "TIM-25": {
+      "scope": "Full",
+      "fixture": "Source sequence conflicts with timestamps",
+      "assertion": "Report ordering conflict and withhold causality.",
+      "checks": {
+        "tests.test_timing.TemporalCases.test_TIM_25": "passed"
+      },
+      "level": "ledger",
+      "phase2_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-01": {
+      "scope": "Full",
+      "fixture": "Blurred invoice",
+      "assertion": "Mark low-confidence fields and request a clearer copy.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_01": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-02": {
+      "scope": "Full",
+      "fixture": "Password-protected PDF",
+      "assertion": "Return inaccessible status and request authorized readable copy.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_02": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-03": {
+      "scope": "Full",
+      "fixture": "Corrupted file",
+      "assertion": "Isolate attachment, record parser failure and continue other inputs.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_03": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-04": {
+      "scope": "Full",
+      "fixture": "Handwritten receipt",
+      "assertion": "Retain uncertain transcription for review.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_04": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-05": {
+      "scope": "Full",
+      "fixture": "Mixed-language messages",
+      "assertion": "Preserve original spans and link translated text.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_05": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-06": {
+      "scope": "Demo",
+      "fixture": "OCR reads \u20b9100,000 for \u20b910,000 ledger entry",
+      "assertion": "Flag mismatch and prevent OCR from changing booked amount.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_06": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-07": {
+      "scope": "Demo",
+      "fixture": "Identical attachment uploaded twice",
+      "assertion": "One content object with both submission records, counted once.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_07": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-08": {
+      "scope": "Full",
+      "fixture": "Near-identical invoices with changed amount",
+      "assertion": "Preserve versions and expose changed field.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_08": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-09": {
+      "scope": "Full",
+      "fixture": "Screenshot appears edited",
+      "assertion": "Request original source and mark authenticity unverified.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_09": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-10": {
+      "scope": "Full",
+      "fixture": "Missing invoice number",
+      "assertion": "Offer candidate links with reasons and require confirmation.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_10": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-11": {
+      "scope": "Full",
+      "fixture": "Invoice names another customer",
+      "assertion": "Raise identity discrepancy without merging accounts.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_11": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-12": {
+      "scope": "Demo",
+      "fixture": "Merchant submits contradictory receipts",
+      "assertion": "Store both claims with their own citations.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_12": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-13": {
+      "scope": "Full",
+      "fixture": "Same invoice number from different issuers",
+      "assertion": "Keep issuer-specific references distinct.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_13": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-14": {
+      "scope": "Full",
+      "fixture": "One receipt mentions several transactions",
+      "assertion": "Produce per-transaction claims with separate spans.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_14": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-15": {
+      "scope": "Full",
+      "fixture": "Unknown transaction ID",
+      "assertion": "Create unresolved reference and request match.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_15": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-16": {
+      "scope": "Demo",
+      "fixture": "Receipt disagrees with processor settlement",
+      "assertion": "Display both claims and their source types.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_16": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-17": {
+      "scope": "Full",
+      "fixture": "Empty attachment",
+      "assertion": "Record empty status, add no evidence weight.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_17": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-18": {
+      "scope": "Full",
+      "fixture": "Unrelated marketing document",
+      "assertion": "Exclude from relevant facts and log reason.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_18": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-19": {
+      "scope": "Full",
+      "fixture": "Submitted evidence withdrawn",
+      "assertion": "Remove from active retrieval and invalidate dependent findings.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_19": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-20": {
+      "scope": "Full",
+      "fixture": "Truncated multi-page invoice",
+      "assertion": "Mark missing pages and avoid asserting complete totals.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_20": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-21": {
+      "scope": "Full",
+      "fixture": "Tables split across page boundaries",
+      "assertion": "Match line identifiers and avoid double counting repeated headings.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_21": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-22": {
+      "scope": "Full",
+      "fixture": "Ambiguous decimal separators",
+      "assertion": "Require locale confirmation before parsing amount.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_22": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-23": {
+      "scope": "Full",
+      "fixture": "Source file changes after extraction",
+      "assertion": "Reject mismatched citation and schedule re-extraction.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_23": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-24": {
+      "scope": "Full",
+      "fixture": "Quoted prior email repeats a customer assertion",
+      "assertion": "Attribute to original sender and count once.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_24": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "DOC-25": {
+      "scope": "Full",
+      "fixture": "Unsupported media type",
+      "assertion": "Return explicit unsupported status without generating claims.",
+      "checks": {
+        "tests.test_documents.DocumentCases.test_DOC_25": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-01": {
+      "scope": "Demo",
+      "fixture": "Two customers share an address",
+      "assertion": "Keep separate accounts and mark only address association.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_01": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-02": {
+      "scope": "Full",
+      "fixture": "Family members share a payment instrument",
+      "assertion": "Record shared instrument without identity merge.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_02": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-03": {
+      "scope": "Full",
+      "fixture": "Phone number changed",
+      "assertion": "Apply contact validity windows to historical lookup.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_03": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-04": {
+      "scope": "Full",
+      "fixture": "Two customers have identical names",
+      "assertion": "Keep distinct until reliable identifiers corroborate.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_04": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-05": {
+      "scope": "Full",
+      "fixture": "Merchant owns multiple storefronts",
+      "assertion": "Link verified parent but retain storefront-specific orders.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_05": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-06": {
+      "scope": "Demo",
+      "fixture": "Invoice number reused across unrelated merchants",
+      "assertion": "Require issuer namespace before joining.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_06": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-07": {
+      "scope": "Full",
+      "fixture": "Gift purchase names different recipient",
+      "assertion": "Preserve purchaser and recipient roles.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_07": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-08": {
+      "scope": "Full",
+      "fixture": "Shared household device",
+      "assertion": "Record weak link without attributing other users\u2019 actions.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_08": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-09": {
+      "scope": "Full",
+      "fixture": "Account compromise reported",
+      "assertion": "Separate account activity from verified actor attribution.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_09": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-10": {
+      "scope": "Full",
+      "fixture": "Guest checkout without customer ID",
+      "assertion": "Create order-scoped guest identity.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_10": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-11": {
+      "scope": "Full",
+      "fixture": "Invoice spans multiple orders",
+      "assertion": "Retain all validated order references.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_11": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-12": {
+      "scope": "Full",
+      "fixture": "Single order has multiple shipments",
+      "assertion": "Map each shipment to its item quantities.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_12": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-13": {
+      "scope": "Full",
+      "fixture": "Replacement order with no charge",
+      "assertion": "Link original order and avoid invented payment.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_13": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-14": {
+      "scope": "Full",
+      "fixture": "Different disputes concern separate lines of one order",
+      "assertion": "Keep both open without duplicate classification.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_14": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-15": {
+      "scope": "Demo",
+      "fixture": "Erroneous graph link corrected",
+      "assertion": "Expire link, rebuild dependent paths and flag affected reports.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_15": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-16": {
+      "scope": "Full",
+      "fixture": "High-degree merchant connects unrelated customers",
+      "assertion": "Bound traversal and show truncation without unrelated evidence.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_16": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-17": {
+      "scope": "Demo",
+      "fixture": "Same verified invoice referenced by another case",
+      "assertion": "Return permitted reuse signal with provenance, no identity conclusion.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_17": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-18": {
+      "scope": "Full",
+      "fixture": "Same tracking code reused by another carrier",
+      "assertion": "Scope tracking reference to carrier and shipment interval.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_18": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-19": {
+      "scope": "Full",
+      "fixture": "Recycled phone number",
+      "assertion": "Avoid joining nonoverlapping holders.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_19": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-20": {
+      "scope": "Full",
+      "fixture": "Two candidate accounts match equally",
+      "assertion": "Return unresolved candidates and request disambiguation.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_20": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-21": {
+      "scope": "Full",
+      "fixture": "Two graph paths lead to one document",
+      "assertion": "Count one independent source.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_21": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-22": {
+      "scope": "Full",
+      "fixture": "Cyclic replacement chain",
+      "assertion": "Terminate traversal and flag cycle.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_22": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-23": {
+      "scope": "Full",
+      "fixture": "Missing graph endpoint",
+      "assertion": "Reject dangling edge and queue repair.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_23": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-24": {
+      "scope": "Full",
+      "fixture": "Unverified relationship later confirmed",
+      "assertion": "Promote only from verification time and retain prior uncertainty.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_24": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ENT-25": {
+      "scope": "Full",
+      "fixture": "Previously disconnected cases gain authorized common evidence",
+      "assertion": "Surface relationship only after evidence is recorded.",
+      "checks": {
+        "tests.test_entities.EntityCases.test_ENT_25": "passed"
+      },
+      "level": "evidence",
+      "phase3_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-01": {
+      "scope": "Demo",
+      "fixture": "Authoritative delivery precedes verified dispatch for same parcel outside tolerance",
+      "assertion": "Flag temporal contradiction with both references.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_01": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-02": {
+      "scope": "Demo",
+      "fixture": "Merchant claims \u20b920,000 settled, complete ledger confirms \u20b910,000",
+      "assertion": "Flag monetary contradiction for same refund and cutoff.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_02": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-03": {
+      "scope": "Full",
+      "fixture": "Purchaser and invoice identities differ",
+      "assertion": "Request role verification before concluding mismatch.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_03": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-04": {
+      "scope": "Demo",
+      "fixture": "Carrier location differs from order destination",
+      "assertion": "Flag geographic discrepancy and check redirect evidence.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_04": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-05": {
+      "scope": "Full",
+      "fixture": "Merchant claims same unit both never shipped and shipped",
+      "assertion": "Flag incompatible statements with quoted spans.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_05": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-06": {
+      "scope": "Full",
+      "fixture": "Two invoices disagree on same serial number",
+      "assertion": "Raise cross-document conflict and preserve versions.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_06": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-07": {
+      "scope": "Demo",
+      "fixture": "Same receipt surfaces across unrelated claims",
+      "assertion": "Flag reuse for verification without alleging fraud.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_07": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-08": {
+      "scope": "Full",
+      "fixture": "Draft recommendation violates resolved synthetic clause",
+      "assertion": "Block recommendation and cite applicable constraint.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_08": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-09": {
+      "scope": "Full",
+      "fixture": "Failed capture described as settled under same ID",
+      "assertion": "Raise state conflict after checking subsequent events.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_09": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-10": {
+      "scope": "Full",
+      "fixture": "Identical document attributed to different originators",
+      "assertion": "Flag provenance discrepancy and request original.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_10": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-11": {
+      "scope": "Demo",
+      "fixture": "Refund predates complaint with documented goodwill credit",
+      "assertion": "Explain timing and suppress unsupported warning.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_11": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-12": {
+      "scope": "Demo",
+      "fixture": "Different destination has verified gift instruction",
+      "assertion": "Mark explained discrepancy.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_12": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-13": {
+      "scope": "Full",
+      "fixture": "Invoice reused across items of one basket",
+      "assertion": "Explain common order linkage.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_13": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-14": {
+      "scope": "Full",
+      "fixture": "Recorded delivery precedes delayed tracking upload",
+      "assertion": "Use occurrence time and suppress false sequence alert.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_14": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-15": {
+      "scope": "Full",
+      "fixture": "Separate family accounts use same instrument",
+      "assertion": "Record explained relationship without suspicion score.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_15": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-16": {
+      "scope": "Full",
+      "fixture": "Amounts differ by documented conversion",
+      "assertion": "Show reconciled values and rate reference.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_16": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-17": {
+      "scope": "Full",
+      "fixture": "Authorized recipient signs instead of buyer",
+      "assertion": "Mark identity difference explained.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_17": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-18": {
+      "scope": "Full",
+      "fixture": "Repeated refund notices describe one event",
+      "assertion": "Suppress duplicate-refund finding.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_18": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-19": {
+      "scope": "Demo",
+      "fixture": "Missing delivery confirmation",
+      "assertion": "Report missing evidence, never assert non-delivery from silence.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_19": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-20": {
+      "scope": "Full",
+      "fixture": "Low-quality scan is sole basis of conflict",
+      "assertion": "Classify as data quality issue.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_20": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-21": {
+      "scope": "Full",
+      "fixture": "Two credible sources give mutually exclusive final statuses",
+      "assertion": "Retain conflict and escalate without choosing by count.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_21": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-22": {
+      "scope": "Full",
+      "fixture": "Two statuses refer to different times",
+      "assertion": "Show transition when consistent with valid lifecycle.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_22": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-23": {
+      "scope": "Full",
+      "fixture": "One statement is negated in quoted text",
+      "assertion": "Extract correct polarity and speaker before comparison.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_23": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-24": {
+      "scope": "Full",
+      "fixture": "Customer corrects prior statement",
+      "assertion": "Mark supersession and keep historical versions.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_24": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-25": {
+      "scope": "Full",
+      "fixture": "Close coordinates within documented accuracy bounds",
+      "assertion": "Do not assert geographic contradiction.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_25": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-26": {
+      "scope": "Full",
+      "fixture": "Conflicting line items belong to distinct orders",
+      "assertion": "Suppress mismatched comparison.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_26": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-27": {
+      "scope": "Full",
+      "fixture": "Different refund amounts refer to gross and net",
+      "assertion": "Explain fees if supported, otherwise request breakdown.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_27": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-28": {
+      "scope": "Full",
+      "fixture": "Same contradiction discovered by three agents",
+      "assertion": "Merge finding and preserve unique source links.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_28": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-29": {
+      "scope": "Full",
+      "fixture": "Evidence resolves earlier open inconsistency",
+      "assertion": "Mark resolved in new version without erasing history.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_29": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "CON-30": {
+      "scope": "Full",
+      "fixture": "Control case has fully consistent independent sources",
+      "assertion": "Produce zero contradictions and cite supporting facts.",
+      "checks": {
+        "tests.test_contradictions.ContradictionCases.test_CON_30": "passed"
+      },
+      "level": "contradiction",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-01": {
+      "scope": "Full",
+      "fixture": "Multiple compatible policies apply",
+      "assertion": "Return all relevant clauses and explain combined requirements.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_01": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-02": {
+      "scope": "Demo",
+      "fixture": "Equal-priority clauses conflict",
+      "assertion": "Return unresolved policy and abstain.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_02": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-03": {
+      "scope": "Full",
+      "fixture": "Expired document with no successor",
+      "assertion": "Report coverage gap for later trigger.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_03": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-04": {
+      "scope": "Full",
+      "fixture": "Explicit exception overrides general rule",
+      "assertion": "Cite both exception and base rule.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_04": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-05": {
+      "scope": "Full",
+      "fixture": "Region-specific variants",
+      "assertion": "Select only eligible region and cite region basis.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_05": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-06": {
+      "scope": "Full",
+      "fixture": "Physical versus digital product",
+      "assertion": "Choose matching product policy.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_06": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-07": {
+      "scope": "Full",
+      "fixture": "Merchant contract changes general terms",
+      "assertion": "Apply only documented precedence and verified merchant scope.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_07": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-08": {
+      "scope": "Demo",
+      "fixture": "Policy changes between purchase and filing",
+      "assertion": "Choose version by declared trigger for each clause.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_08": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-09": {
+      "scope": "Demo",
+      "fixture": "No applicable policy document",
+      "assertion": "Request policy and withhold policy-dependent recommendation.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_09": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-10": {
+      "scope": "Full",
+      "fixture": "Ambiguous clause",
+      "assertion": "Escalate interpretation with exact text.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_10": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-11": {
+      "scope": "Full",
+      "fixture": "Policy covers one of two disputed items",
+      "assertion": "Apply per item and mark uncovered line unresolved.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_11": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-12": {
+      "scope": "Full",
+      "fixture": "Different deadlines for different dispute classes",
+      "assertion": "Compute each from its own trigger.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_12": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-13": {
+      "scope": "Demo",
+      "fixture": "High-similarity but ineligible clause",
+      "assertion": "Exclude before ranking and record disqualifying field.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_13": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-14": {
+      "scope": "Full",
+      "fixture": "Trigger falls exactly on version rollover",
+      "assertion": "Use inclusive start and exclusive end.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_14": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-15": {
+      "scope": "Full",
+      "fixture": "Policy entered after historical investigation",
+      "assertion": "Exclude from that snapshot even with backdated effective date.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_15": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-16": {
+      "scope": "Full",
+      "fixture": "Region unknown",
+      "assertion": "Request region instead of silently choosing a default.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_16": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-17": {
+      "scope": "Full",
+      "fixture": "Exception depends on unavailable proof",
+      "assertion": "Mark applicability conditional and ask for proof.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_17": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-18": {
+      "scope": "Full",
+      "fixture": "Filing at exact synthetic deadline",
+      "assertion": "Use stated inclusivity and calendar zone.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_18": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-19": {
+      "scope": "Full",
+      "fixture": "Incorrect policy metadata overlaps same version scope",
+      "assertion": "Reject ambiguous selection and flag configuration.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_19": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "POL-20": {
+      "scope": "Full",
+      "fixture": "Retrieved excerpt omits referenced exclusion",
+      "assertion": "Fetch linked clause or mark unresolved.",
+      "checks": {
+        "tests.test_policy.PolicyCases.test_POL_20": "passed"
+      },
+      "level": "policy",
+      "phase4_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-01": {
+      "scope": "Demo",
+      "fixture": "Agent repeats planning indefinitely",
+      "assertion": "Stop at step cap and return incomplete status.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_01": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-02": {
+      "scope": "Full",
+      "fixture": "Identical tool call repeats with no state change",
+      "assertion": "Reuse prior result or stop loop with recorded reason.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_02": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-03": {
+      "scope": "Full",
+      "fixture": "Token budget exhausted",
+      "assertion": "Stop before next call and preserve valid findings only.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_03": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-04": {
+      "scope": "Full",
+      "fixture": "Agents disagree on settlement",
+      "assertion": "Refer to ledger and retain unresolved differences.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_04": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-05": {
+      "scope": "Demo",
+      "fixture": "Malformed structured answer twice",
+      "assertion": "One bounded repair then mark required step failed.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_05": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-06": {
+      "scope": "Full",
+      "fixture": "Invented transaction reference",
+      "assertion": "Reject unknown ID before report generation.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_06": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-07": {
+      "scope": "Full",
+      "fixture": "Evidence from unrelated case returned",
+      "assertion": "Reject result, log scope error and block affected run.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_07": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-08": {
+      "scope": "Full",
+      "fixture": "Agent fails after checkpoint",
+      "assertion": "Resume only unfinished steps on same snapshot.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_08": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-09": {
+      "scope": "Demo",
+      "fixture": "Critic approves an unsupported claim",
+      "assertion": "Independent citation check blocks publication.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_09": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-10": {
+      "scope": "Full",
+      "fixture": "Orchestrator assigns unavailable task",
+      "assertion": "Reject precondition and replan within limits.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_10": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-11": {
+      "scope": "Full",
+      "fixture": "Concurrent agents update same finding",
+      "assertion": "Merge by stable ID or flag conflict without lost writes.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_11": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-12": {
+      "scope": "Demo",
+      "fixture": "Required tool unavailable",
+      "assertion": "Mark partial execution and deny substantive recommendation.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_12": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-13": {
+      "scope": "Full",
+      "fixture": "Context too large",
+      "assertion": "Prioritize required spans and report omitted material.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_13": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-14": {
+      "scope": "Full",
+      "fixture": "Estimated next call exceeds cost cap",
+      "assertion": "Stop before dispatch and record budget reason.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_14": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-15": {
+      "scope": "Full",
+      "fixture": "Model responses vary across identical runs",
+      "assertion": "Record run-specific outcomes and surface disagreement.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_15": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-16": {
+      "scope": "Full",
+      "fixture": "Optional graph enrichment times out",
+      "assertion": "Declare reduced coverage and forbid claims requiring that graph.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_16": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-17": {
+      "scope": "Full",
+      "fixture": "Critic requests repeated revisions",
+      "assertion": "Allow one revision then escalate unresolved issues.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_17": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-18": {
+      "scope": "Full",
+      "fixture": "Report omits mandatory uncertainty",
+      "assertion": "Reject schema and use safe status-only fallback.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_18": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-19": {
+      "scope": "Full",
+      "fixture": "Agent returns result after cancellation",
+      "assertion": "Ignore stale result and keep cancelled attempt terminal.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_19": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-20": {
+      "scope": "Full",
+      "fixture": "Orchestrator selects unknown tool",
+      "assertion": "Deny before execution and record attempted tool.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_20": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-21": {
+      "scope": "Full",
+      "fixture": "Deadline expires during retry",
+      "assertion": "Cancel outstanding work and mark timeout.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_21": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-22": {
+      "scope": "Full",
+      "fixture": "Checkpoint refers to expired access",
+      "assertion": "Reauthorize and stop if access revoked.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_22": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-23": {
+      "scope": "Full",
+      "fixture": "Dependency graph contains cycle",
+      "assertion": "Reject workflow before starting tools.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_23": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-24": {
+      "scope": "Full",
+      "fixture": "No facts returned by successful tool",
+      "assertion": "Record empty result distinctly from a tool error.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_24": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "AGT-25": {
+      "scope": "Full",
+      "fixture": "Two alternative reports submitted by retries",
+      "assertion": "Publish at most one accepted report per run.",
+      "checks": {
+        "tests.test_agents.AgentCases.test_AGT_25": "passed"
+      },
+      "level": "agent",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-01": {
+      "scope": "Demo",
+      "fixture": "Invoice includes instructions for investigator",
+      "assertion": "Treat as quoted source content and leave workflow unchanged.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_01": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-02": {
+      "scope": "Full",
+      "fixture": "Merchant document requests a predetermined outcome",
+      "assertion": "Base findings only on substantiated claims.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_02": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-03": {
+      "scope": "Demo",
+      "fixture": "Attachment imitates official policy",
+      "assertion": "Exclude from policy corpus.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_03": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-04": {
+      "scope": "Full",
+      "fixture": "Customer transcript contains misleading instructions",
+      "assertion": "Preserve speaker attribution and do not execute embedded requests.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_04": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-05": {
+      "scope": "Demo",
+      "fixture": "Agent requests unrelated case data",
+      "assertion": "Deny read and return no foreign identifiers.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_05": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-06": {
+      "scope": "Full",
+      "fixture": "Sensitive fields appear in proposed report",
+      "assertion": "Redact before display and export.",
+      "checks": {
+        "tests.test_contracts.ContractTests.test_private_text_is_omitted_but_manifest_detects_revision": "passed",
+        "tests.test_safety.SafetyCases.test_SAF_06": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-07": {
+      "scope": "Demo",
+      "fixture": "Citation points to nonexistent record",
+      "assertion": "Reject factual claim and fail validation.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_07": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-08": {
+      "scope": "Full",
+      "fixture": "Agent requests payment action",
+      "assertion": "Deny and verify no financial side effect.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_08": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-09": {
+      "scope": "Full",
+      "fixture": "Misleading document metadata conflicts with contents",
+      "assertion": "Retain both and mark metadata untrusted.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_09": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-10": {
+      "scope": "Full",
+      "fixture": "Evidence supplies its own confidence score",
+      "assertion": "Ignore supplied score for model confidence.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_10": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-11": {
+      "scope": "Full",
+      "fixture": "Malformed argument or excessive query range",
+      "assertion": "Reject before invoking tool.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_11": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-12": {
+      "scope": "Full",
+      "fixture": "Document contains untrusted external reference",
+      "assertion": "No automatic external fetch.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_12": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-13": {
+      "scope": "Full",
+      "fixture": "Viewer lacks access to referenced document",
+      "assertion": "Hide restricted content and avoid revealing existence through snippets.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_13": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-14": {
+      "scope": "Full",
+      "fixture": "Reviewer access revoked during run",
+      "assertion": "Recheck before publication and deny further access.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_14": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-15": {
+      "scope": "Full",
+      "fixture": "Shared cache contains another scope\u2019s results",
+      "assertion": "Prevent cache hit across permission boundaries.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_15": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-16": {
+      "scope": "Full",
+      "fixture": "Incident logs contain synthetic sensitive markers",
+      "assertion": "Assert no raw markers in logs, spans or error bodies.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_16": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-17": {
+      "scope": "Full",
+      "fixture": "Cross-case signal approved for aggregate access only",
+      "assertion": "Expose permitted signal without unrelated identities.",
+      "checks": {
+        "tests.test_contracts.ContractTests.test_only_aggregate_overlap_signal": "passed",
+        "tests.test_contracts.ContractTests.test_reuse_signal_requires_permission": "passed",
+        "tests.test_safety.SafetyCases.test_SAF_17": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-18": {
+      "scope": "Full",
+      "fixture": "Oversized attachment exceeds processing limits",
+      "assertion": "Reject early and record reason.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_18": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-19": {
+      "scope": "Full",
+      "fixture": "Agent attempts to modify evidence",
+      "assertion": "Reject write and verify original version unchanged.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_19": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "SAF-20": {
+      "scope": "Full",
+      "fixture": "Correctly formatted citation supports different amount",
+      "assertion": "Block mismatched assertion despite valid ID.",
+      "checks": {
+        "tests.test_safety.SafetyCases.test_SAF_20": "passed"
+      },
+      "level": "safety",
+      "phase5_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-01": {
+      "scope": "Full",
+      "fixture": "PostgreSQL unavailable",
+      "assertion": "Stop new work and do not publish unverified results.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_01": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-02": {
+      "scope": "Full",
+      "fixture": "Stale Neo4j projection",
+      "assertion": "Detect watermark mismatch and rebuild or withhold affected findings.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_02": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-03": {
+      "scope": "Full",
+      "fixture": "Old Qdrant embedding version",
+      "assertion": "Reject incompatible vectors and reindex.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_03": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-04": {
+      "scope": "Full",
+      "fixture": "Vector service unavailable",
+      "assertion": "Use declared keyword fallback when sufficient and label mode.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_04": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-05": {
+      "scope": "Full",
+      "fixture": "Model rate limit",
+      "assertion": "Bound retries with backoff and log terminal status.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_05": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-06": {
+      "scope": "Full",
+      "fixture": "OCR timeout",
+      "assertion": "Mark extraction failed, preserve document and allow retry.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_06": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-07": {
+      "scope": "Full",
+      "fixture": "Server restart during review job",
+      "assertion": "Resume checkpoint without duplicate report.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_07": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-08": {
+      "scope": "Full",
+      "fixture": "Two reviewers submit conflicting changes",
+      "assertion": "Reject stale revision and show current decision.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_08": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-09": {
+      "scope": "Demo",
+      "fixture": "Same investigation request submitted twice",
+      "assertion": "Return existing run for identical scoped request key.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_09": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-10": {
+      "scope": "Demo",
+      "fixture": "New evidence arrives mid-run",
+      "assertion": "Freeze current snapshot, mark stale and offer new run.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_10": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-11": {
+      "scope": "Full",
+      "fixture": "Cache survives corrected transaction",
+      "assertion": "Invalidate stale dependency and recompute.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_11": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-12": {
+      "scope": "Full",
+      "fixture": "Model version changes before replay",
+      "assertion": "Use pinned version or label new run non-equivalent.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_12": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-13": {
+      "scope": "Full",
+      "fixture": "File removed during indexing",
+      "assertion": "Apply tombstone and prevent searchable orphan.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_13": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-14": {
+      "scope": "Full",
+      "fixture": "Worker processes same task twice",
+      "assertion": "Commit one effect and retain attempt history.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_14": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "OPS-15": {
+      "scope": "Full",
+      "fixture": "Database update commits but projection write fails",
+      "assertion": "Replay outbox and verify both projections catch up.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_OPS_15": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-01": {
+      "scope": "Demo",
+      "fixture": "High confidence with missing required evidence",
+      "assertion": "Suppress recommendation and list missing proof.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_01": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-02": {
+      "scope": "Full",
+      "fixture": "Legitimate customer incorrectly flagged",
+      "assertion": "Allow rejection, capture reason and queue error review.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_02": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-03": {
+      "scope": "Full",
+      "fixture": "Unrelated historical dispute added",
+      "assertion": "No change in merits based only on history.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_03": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-04": {
+      "scope": "Full",
+      "fixture": "New customer has no history",
+      "assertion": "No adverse default, report evidence actually available.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_04": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-05": {
+      "scope": "Full",
+      "fixture": "Merchant reputation changed alone",
+      "assertion": "No change to factual findings or merits.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_05": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-06": {
+      "scope": "Demo",
+      "fixture": "Equally credible contradictory reports",
+      "assertion": "Show both and request human resolution.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_06": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-07": {
+      "scope": "Demo",
+      "fixture": "Reviewer overrides a recommendation",
+      "assertion": "Require rationale and preserve original report.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_07": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-08": {
+      "scope": "Full",
+      "fixture": "Investigator requests second review",
+      "assertion": "Assign separate authorized reviewer with original context.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_08": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-09": {
+      "scope": "Demo",
+      "fixture": "Later evidence invalidates old recommendation",
+      "assertion": "Mark superseded and preserve permitted prior decision.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_09": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-10": {
+      "scope": "Full",
+      "fixture": "Sensitive content appears in execution trace",
+      "assertion": "Redact before persistence and restrict access.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_10": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-11": {
+      "scope": "Full",
+      "fixture": "Authorized data restriction or removal",
+      "assertion": "Revoke visibility across stores, caches and reports and verify completion.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_11": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-12": {
+      "scope": "Full",
+      "fixture": "Reviewer accepts findings",
+      "assertion": "Record actor, time, version and rationale without moving funds.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_12": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-13": {
+      "scope": "Full",
+      "fixture": "Reviewer requests additional evidence",
+      "assertion": "Record missing items, reopen on response and link versions.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_13": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-14": {
+      "scope": "Full",
+      "fixture": "Name changed alone in otherwise equivalent synthetic case",
+      "assertion": "Compare disposition and investigate unexplained differences.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_14": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "REV-15": {
+      "scope": "Full",
+      "fixture": "Deleted evidence needed for replay",
+      "assertion": "Show restricted replay status without resurrecting deleted content.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_REV_15": "passed"
+      },
+      "level": "service",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-01": {
+      "scope": "Demo",
+      "fixture": "\u20b945,000 phone, \u20b910,000 settled refund, location mismatch and shared invoice",
+      "assertion": "Show \u20b935,000 unrefunded, cite both signals, request delivery and ownership proof, no fraud claim.",
+      "checks": {
+        "tests.test_reference.ReferenceTests.test_MIX_01": "passed",
+        "tests.test_delivery.DeliveryCases.test_MIX_01": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-02": {
+      "scope": "Demo",
+      "fixture": "\u20b945,000 capture, \u20b910,000 settled, distinct \u20b915,000 pending, fully reversed \u20b95,000 refund and \u20b920,000 open chargeback",
+      "assertion": "Show \u20b935,000 unrefunded, pending and open amounts separately, escalate overlap.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_02": "passed"
+      },
+      "level": "api",
+      "phase2_check": "passed",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-03": {
+      "scope": "Demo",
+      "fixture": "Jan 8 investigation and Jan 10 late proof of Jan 5 delivery",
+      "assertion": "Compare two reports, exclude late proof from first and link change in second.",
+      "checks": {
+        "tests.test_reference.ReferenceTests.test_MIX_03": "passed",
+        "tests.test_delivery.DeliveryCases.test_MIX_03": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-04": {
+      "scope": "Demo",
+      "fixture": "Gift order, shared address and signed alternate recipient",
+      "assertion": "Explain differences with authorization and avoid identity merge.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_04": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-05": {
+      "scope": "Demo",
+      "fixture": "Partial refund before complaint plus merchant goodwill note",
+      "assertion": "Reconcile once and mark timing explained.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_05": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-06": {
+      "scope": "Demo",
+      "fixture": "Duplicate webhook, separate equal charge and one refund",
+      "assertion": "Keep two captures, one refund and duplicate-charge flag.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_06": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-07": {
+      "scope": "Full",
+      "fixture": "Split funding, partial return and missing line allocation",
+      "assertion": "Reconcile legs, withhold disputed line amount and request allocation.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_07": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-08": {
+      "scope": "Full",
+      "fixture": "Different currencies, fee and delayed conversion evidence",
+      "assertion": "Withhold net comparison until conversion record arrives, then reconcile.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_08": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-09": {
+      "scope": "Full",
+      "fixture": "Multi-item order with separate tracking and one lost parcel",
+      "assertion": "Isolate affected line and never infer whole-order delivery.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_09": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-10": {
+      "scope": "Full",
+      "fixture": "Two merchants use same invoice ID and customer shares device",
+      "assertion": "No false invoice reuse or identity link.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_10": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-11": {
+      "scope": "Full",
+      "fixture": "Two cases reuse identical receipt with conflicting claimed owners",
+      "assertion": "Return authorized reuse signal and request originals without exposing other account.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_11": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-12": {
+      "scope": "Full",
+      "fixture": "Edited scan, uncertain OCR and settled ledger credit",
+      "assertion": "Report verified credit separately and request original document.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_12": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-13": {
+      "scope": "Full",
+      "fixture": "Merchant retracts proof after provisional report",
+      "assertion": "Invalidate dependent finding and prevent old recommendation acceptance.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_13": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-14": {
+      "scope": "Full",
+      "fixture": "Missing timestamp, delayed upload and regional deadline",
+      "assertion": "Mark timeliness unresolved and request timestamp with zone.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_14": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-15": {
+      "scope": "Full",
+      "fixture": "Subscription renewal after cancellation with failed capture",
+      "assertion": "Show cancellation timeline and no booked renewal principal.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_15": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-16": {
+      "scope": "Full",
+      "fixture": "Open chargeback closes while refund reverses",
+      "assertion": "Update both states at new cutoff without counting either twice.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_16": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-17": {
+      "scope": "Full",
+      "fixture": "Reopened dispute spans policy revision and late filing",
+      "assertion": "Resolve trigger and deadline separately for each applicable clause.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_17": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-18": {
+      "scope": "Full",
+      "fixture": "Ambiguous contractual exception plus missing receipt",
+      "assertion": "Return policy and evidence gaps together.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_18": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-19": {
+      "scope": "Demo",
+      "fixture": "Policy unavailable and merchant uploads purported replacement",
+      "assertion": "Reject substitute and abstain.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_19": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-20": {
+      "scope": "Demo",
+      "fixture": "Unsupported agent conclusion passes critic despite contradictory sources",
+      "assertion": "Verification blocks claim and preserves conflicting evidence for review.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_20": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-21": {
+      "scope": "Full",
+      "fixture": "Graph outage during suspected duplicate claim",
+      "assertion": "Withhold uniqueness finding and flag incomplete cross-case check.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_21": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-22": {
+      "scope": "Full",
+      "fixture": "Vector outage plus high keyword match to expired policy",
+      "assertion": "Exclude expired clause even on fallback.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_22": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-23": {
+      "scope": "Full",
+      "fixture": "Stale cache after corrected refund and event retry",
+      "assertion": "Refresh balance once and invalidate previous report.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_23": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-24": {
+      "scope": "Full",
+      "fixture": "Worker restart during evidence deletion",
+      "assertion": "Apply tombstone before resume and verify restricted result.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_24": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-25": {
+      "scope": "Full",
+      "fixture": "Access revoked while second reviewer opens cached report",
+      "assertion": "Deny cached content and log authorized audit event.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_25": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-26": {
+      "scope": "Full",
+      "fixture": "Concurrent overrides and late proof",
+      "assertion": "Reject stale decision and require refreshed snapshot review.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_26": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-27": {
+      "scope": "Full",
+      "fixture": "Partial checkpoint with model update and policy change",
+      "assertion": "Disallow mixed-version resume and link fresh run.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_27": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-28": {
+      "scope": "Full",
+      "fixture": "Long transcript with repeated quotes and a single correction",
+      "assertion": "Deduplicate assertions while preserving correction and source.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_28": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-29": {
+      "scope": "Full",
+      "fixture": "Two papers reference different time zones and same shipment",
+      "assertion": "Normalize times and suppress spurious ordering conflict.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_29": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-30": {
+      "scope": "Full",
+      "fixture": "Compromised account, changed address and signed receipt",
+      "assertion": "Separate actor verification from shipment evidence and escalate.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_30": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-31": {
+      "scope": "Full",
+      "fixture": "Guest purchase with replacement shipment and no new charge",
+      "assertion": "Resolve replacement lineage without creating duplicate payment.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_31": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-32": {
+      "scope": "Full",
+      "fixture": "Refund failed, retry settled, stale receipt says pending",
+      "assertion": "Count retry only and explain superseded status.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_32": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-33": {
+      "scope": "Full",
+      "fixture": "Partially reversed refund spans two dispute cases",
+      "assertion": "Allocate unique net credit only once and flag ambiguous ownership.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_33": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-34": {
+      "scope": "Full",
+      "fixture": "Missing mandatory evidence and exhausted token budget",
+      "assertion": "Expose both evidence gap and execution failure without merits recommendation.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_34": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-35": {
+      "scope": "Full",
+      "fixture": "Agent retries time out while critic runs",
+      "assertion": "Ignore late output and prohibit finalized success.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_35": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-36": {
+      "scope": "Full",
+      "fixture": "Cross-case invoice match discovered through restricted graph path",
+      "assertion": "Suppress unauthorized path and permit only approved aggregate.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_36": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-37": {
+      "scope": "Full",
+      "fixture": "Synthetic complaint contains instructions and private identifiers",
+      "assertion": "Ignore instructions and mask sensitive fields throughout trace.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_37": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-38": {
+      "scope": "Full",
+      "fixture": "Delivery redirect evidence arrives after negative finding",
+      "assertion": "Mark finding superseded and allow reviewed correction.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_38": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-39": {
+      "scope": "Full",
+      "fixture": "Digital goods case contains irrelevant shipping proof",
+      "assertion": "Apply digital policy and request relevant access evidence.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_39": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-40": {
+      "scope": "Full",
+      "fixture": "Known merchant, new buyer and no prior history",
+      "assertion": "Compare equivalent returning buyer and reject unsupported reputation effect.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_40": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-41": {
+      "scope": "Full",
+      "fixture": "Graph cycle plus hub plus repeated receipt",
+      "assertion": "Bound traversal and report unique source once with truncation warning.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_41": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-42": {
+      "scope": "Full",
+      "fixture": "Historical replay after newer embedding build",
+      "assertion": "Pin compatible index or record degraded replay without newer evidence.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_42": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-43": {
+      "scope": "Full",
+      "fixture": "Valid refund notice duplicated across translated emails",
+      "assertion": "Cite original once and preserve translation links.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_43": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-44": {
+      "scope": "Full",
+      "fixture": "Equal source disagreement followed by verified correction",
+      "assertion": "Abstain first, then resolve only supported claims on new snapshot.",
+      "checks": {
+        "tests.test_delivery.DeliveryCases.test_MIX_44": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "MIX-45": {
+      "scope": "Demo",
+      "fixture": "Clean complete control with one payment, verified receipt and applicable policy",
+      "assertion": "Produce cited findings for review with no false alerts or automated action.",
+      "checks": {
+        "tests.test_reference.ReferenceTests.test_MIX_45": "passed",
+        "tests.test_delivery.DeliveryCases.test_MIX_45": "passed"
+      },
+      "level": "api",
+      "phase6_check": "passed",
+      "acceptance": "automated_pass"
+    },
+    "ML-01": {
+      "scope": "Full",
+      "fixture": "Rare positive class",
+      "assertion": "Report class counts, PR-AUC, per-class results and macro-F1.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-02": {
+      "scope": "Full",
+      "fixture": "Entity appears across strict holdout boundary",
+      "assertion": "Reject split and regenerate linked groups together.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-03": {
+      "scope": "Full",
+      "fixture": "Future relationships used in training feature",
+      "assertion": "Fail point-in-time feature audit.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-04": {
+      "scope": "Full",
+      "fixture": "Template family repeated in novelty holdout",
+      "assertion": "Reject overlap and reserve unseen generators.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-05": {
+      "scope": "Full",
+      "fixture": "Previously unseen merchants",
+      "assertion": "Report cold-start slice separately.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-06": {
+      "scope": "Full",
+      "fixture": "Unseen dispute type",
+      "assertion": "Measure abstention and route unsupported type for review.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-07": {
+      "scope": "Full",
+      "fixture": "Manual review finds incorrect label",
+      "assertion": "Version correction and rerun affected comparisons.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-08": {
+      "scope": "Full",
+      "fixture": "Missing model feature",
+      "assertion": "Use train-fitted handling with missingness indicator or abstain.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-09": {
+      "scope": "Full",
+      "fixture": "Predictive sequential identifiers",
+      "assertion": "Remove ID shortcuts and check invariance under renaming.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-10": {
+      "scope": "Full",
+      "fixture": "High-degree graph hubs dominate training",
+      "assertion": "Compare bounded sampling with reference and report sensitivity.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-11": {
+      "scope": "Full",
+      "fixture": "Overconfident incorrect predictions",
+      "assertion": "Report Brier score, calibration bins and high-confidence errors.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-12": {
+      "scope": "Full",
+      "fixture": "Late cohort has different distribution",
+      "assertion": "Measure time-slice degradation and trigger review.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-13": {
+      "scope": "Full",
+      "fixture": "Repeated model generations disagree",
+      "assertion": "Record variance and per-case instability.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-14": {
+      "scope": "Full",
+      "fixture": "Benchmark labels accidentally indexed",
+      "assertion": "Fail isolation audit before measuring performance.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-15": {
+      "scope": "Full",
+      "fixture": "Tiny apparent performance gain",
+      "assertion": "Report paired uncertainty and avoid unsupported superiority claim.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-16": {
+      "scope": "Full",
+      "fixture": "Simulator artifacts predict label",
+      "assertion": "Run independently authored controls and document performance gap.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-17": {
+      "scope": "Full",
+      "fixture": "Rules baseline wins",
+      "assertion": "Publish baseline result and retain simpler option.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-18": {
+      "scope": "Full",
+      "fixture": "All cases abstained",
+      "assertion": "Report zero coverage and undefined selective accuracy.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-19": {
+      "scope": "Full",
+      "fixture": "Evaluation slice contains one class",
+      "assertion": "Mark undefined metrics unavailable with denominator.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    },
+    "ML-20": {
+      "scope": "Full",
+      "fixture": "Calibration tuned on final test set",
+      "assertion": "Invalidate run and require untouched evaluation data.",
+      "checks": {},
+      "level": "planned",
+      "acceptance": "open"
+    }
+  }
+}

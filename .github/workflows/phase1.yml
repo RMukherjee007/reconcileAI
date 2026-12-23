@@ -1,0 +1,49 @@
+name: ReconcileAI verification through Phase 8
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Build reviewer interface
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend run build
+      - name: Install isolated dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql libpq-dev
+          uv sync --locked
+          .venv/bin/python -m evaluation.services
+      - name: Check style and run isolated database tests
+        run: |
+          .venv/bin/ruff check .
+          .venv/bin/ruff format --check .
+          .venv/bin/python -m evaluation.check --full
+      - name: Exercise the review workspace in Chrome
+        run: npm --prefix frontend test
+      - name: Verify Phase 8 results
+        run: .venv/bin/python -m evaluation.phase8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase8-results
+          path: |
+            reports/phase8.json
+            reports/phase7.json
+            reports/research/latest.json
+            reports/benchmark.json
+            reports/suite.json
+            reports/sample.json
+            reports/browser.json
+          if-no-files-found: warn

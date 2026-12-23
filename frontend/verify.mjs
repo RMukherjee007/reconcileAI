@@ -1,0 +1,230 @@
+import { chromium } from "playwright-core";
+import { spawn } from "node:child_process";
+import { mkdtemp, writeFile, readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import assert from "node:assert/strict";
+
+const dir = await mkdtemp(join(tmpdir(), "reconcile-check-"));
+const server = spawn(
+  ".venv/bin/python",
+  [
+    "-m",
+    "uvicorn",
+    "backend.server:app",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "0",
+    "--no-access-log",
+  ],
+  {
+    cwd: "..",
+    env: {
+      ...process.env,
+      REVIEW_DIR: dir,
+      REVIEW_DSN: "",
+      REVIEW_NEO4J_URI: "",
+      REVIEW_ADMIN_TOKEN: "",
+      REVIEW_RESEARCH_TOKEN: "",
+      REVIEW_INGEST_TOKEN: "",
+    },
+    stdio: ["ignore", "ignore", "pipe"],
+  },
+);
+let browser;
+try {
+  const url = await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(Error("Startup timeout")), 20000);
+    server.stderr.on("data", (data) => {
+      const match = data.toString().match(/http:\/\/127\.0\.0\.1:\d+/);
+      if (match) {
+        clearTimeout(timer);
+        resolve(match[0]);
+      } else process.stderr.write(data);
+    });
+    server.on("exit", () => {
+      clearTimeout(timer);
+      reject(Error("API stopped"));
+    });
+  });
+  browser = await chromium.launch({
+    executablePath:
+      process.env.CHROME_PATH ||
+      (process.platform === "darwin"
+        ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        : "/usr/bin/google-chrome"),
+    headless: true,
+  });
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 1000 },
+  });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.setDefaultTimeout(6500);
+  const button = (name) => page.getByRole("button", { name, exact: true });
+  const click = async (name) => button(name).click();
+  const text = async (name) =>
+    page.getByText(name, { exact: true }).first().waitFor();
+  async function select(id) {
+    await click("Find a case");
+    await page.getByLabel("Search cases").fill(id);
+    await page.locator(".queue button").first().click();
+    await page.locator(".meta").getByText(id).waitFor();
+  }
+  async function save(action) {
+    await click("Review case");
+    await page.getByLabel("Decision").selectOption(action);
+    await page.getByLabel("Rationale").fill("Checked primary documents");
+    await click("Save review");
+    await page.getByText(/Review saved/).waitFor();
+  }
+  await page.goto(url);
+  await text("₹35,000");
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: join(dir, "desktop.png"), fullPage: true });
+  console.log("Screenshots", dir);
+  await click("Carrier · S1");
+  await text("Evidence sources");
+  await page.keyboard.press("Escape");
+  await click("Timeline");
+  await page.getByLabel("Sort by").selectOption("recorded");
+  await click("Evidence graph");
+  await page.locator("canvas").first().waitFor();
+  await text("Possible");
+  await click("Agent trace");
+  await text("Verified");
+  await click("Overview");
+  await save("request_evidence");
+  await click("History");
+  await text("Checked primary documents");
+  await select("RA-4103");
+  await text("Delivery unconfirmed");
+  await click("Late evidence");
+  await click("Advance snapshot");
+  await click("Investigate");
+  await text("Ready for review");
+  await click("History");
+  await text("Superseded");
+  await select("RA-4104");
+  await text("Authorized destination");
+  await save("override");
+  await text("Overridden");
+  await select("RA-4111");
+  await text("Conflicting provenance");
+  await text("Possible invoice reuse");
+  await select("RA-4122");
+  await page
+    .getByText(/Signed receipt/i)
+    .first()
+    .waitFor();
+  await select("RA-4141");
+  await click("Evidence graph");
+  await page.locator("canvas").first().waitFor();
+  await text("Replaces");
+  await select("RA-4120");
+  await text("Report withheld");
+  await text("Conflicting status reports");
+  await select("RA-4145");
+  await save("second_review");
+  await text("Assigned to Noah Chen");
+  await page.locator("aside .profile").click();
+  await click("Noah Chen");
+  await button("Review case").waitFor();
+  await save("accept");
+  await text("Accepted");
+  await click("Reopen case");
+  await page.getByLabel("Rationale").fill("Review new documents");
+  await click("Save review");
+  await button("Review case").waitFor();
+  await click("Review case");
+  await page.getByLabel("Rationale").fill("Based on prior version");
+  const token = (await (await fetch(url + "/api/demo/maya")).json()).token;
+  const headers = {
+    Authorization: "Bearer " + token,
+    "Content-Type": "application/json",
+  };
+  const base = url + "/api/cases/RA-4145";
+  const detail = await (await fetch(base, { headers })).json();
+  assert.ok(
+    (
+      await fetch(base + "/evidence", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          key: "late",
+          revision: detail.revision,
+          reason: "Correction received",
+          kind: "advance",
+        }),
+      })
+    ).ok,
+  );
+  await click("Save review");
+  await page.getByRole("alert").waitFor();
+  assert.equal(await page.locator(".amounts").count(), 0);
+  await click("Refresh case");
+  await click("Investigate");
+  await text("Ready for review");
+  await click("Benchmarks");
+  await text("Retrieval quality");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await select("RA-4101");
+  await text("₹35,000");
+  assert.equal(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+    390,
+  );
+  await page.screenshot({ path: join(dir, "mobile.png"), fullPage: true });
+  await click("Navigation");
+  await page.keyboard.press("Escape");
+  // Use only an isolated temporary browser context. The downloaded test sheet
+  // never becomes a human label or an adjudication input.
+  await page.goto(new URL("../review/phase7/index.html", import.meta.url).href);
+  await page.getByLabel("Reviewer alias").fill("browser-test");
+  await click("Start or resume");
+  await text("Case 1 of 100");
+  await page.getByLabel("Queue priority").selectOption("indeterminate");
+  await page.getByLabel("Rationale").fill("Test only");
+  await click("Save and continue");
+  await text("Select a required source and enter a reason.");
+  await page.getByLabel("required_refs O", { exact: true }).check();
+  await click("Save and continue");
+  await text("1 of 100 saved");
+  await page.reload();
+  await page.getByLabel("Reviewer alias").fill("browser-test");
+  await click("Start or resume");
+  await text("Case 2 of 100");
+  const downloading = page.waitForEvent("download");
+  await click("Export CSV");
+  const csv = await readFile(await (await downloading).path(), "utf8");
+  assert.equal(csv.split("\n").length, 101);
+  assert.match(csv, /browser-test.*indeterminate.*Test only/);
+  assert.deepEqual(errors, []);
+  await writeFile(
+    "../reports/browser.json",
+    JSON.stringify({
+      passed: true,
+      offlineReviewForm: true,
+      chrome: browser.version(),
+      cases: [
+        "MIX-01",
+        "MIX-03",
+        "MIX-04",
+        "MIX-11",
+        "MIX-22",
+        "MIX-41",
+        "MIX-20",
+        "MIX-45",
+      ],
+      viewports: [1440, 390],
+      timestamp: new Date(),
+    }),
+  );
+  console.log(
+    "Review workflow, keyboard, stale write, graph and narrow viewport checks passed",
+  );
+} finally {
+  await browser?.close();
+  server.kill("SIGTERM");
+}

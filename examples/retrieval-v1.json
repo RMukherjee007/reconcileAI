@@ -1,0 +1,26 @@
+{
+  "cutoff": 8, "mark": 20, "k": 2,
+  "records": [
+    ["A", 1, 1, "merchant", "Txn P41 INR 2400.00 settled", "payment", "P41"],
+    ["B", 1, 2, "processor", "Txn P41 INR 2200.00 settled", "payment", "P41"],
+    ["C", 1, 3, "merchant", "Txn R31 refund INR 1400.00 settled", "refund", "R31"],
+    ["D", 1, 4, "processor", "Txn R31 refund pending", "refund", "R31"],
+    ["E", 1, 3, "carrier", "Txn SH5 tracking K41 parcel delivered", "shipped", "SH5"],
+    ["F", 1, 5, "customer", "Txn SH5 my parcel never arrived", "shipped", "SH5"],
+    ["G", 1, 5, "merchant", "Invoice X07 Txn B23 INR 180.00", "invoice", "B23"],
+    ["H", 1, 5, "issuer", "Invoice X07 Txn B23 INR 190.00", "invoice", "B23"],
+    ["J", 1, 5, "carrier", "Txn SH4 verified receipt delivered", "shipped", "SH4"],
+    ["K", 1, 6, "processor", "Txn R32 INR 1400.00 refund pending", "refund", "R32"],
+    ["L", 1, 4, "issuer", "Invoice X08 Txn B24 INR 180.00", "invoice", "B24"],
+    ["M", 1, 5, "processor", "Txn P42 INR 2400.00 settled", "payment", "P42"],
+    ["N", 1, 6, "merchant", "Txn P41 INR 2400.00 settled", "payment", "P41"],
+    ["D", 2, 7, "processor", "Txn R31 refund failed", "refund", "R31"],
+    ["Z", 1, 10, "merchant", "Txn R31 refund settled late", "refund", "R31"]
+  ],
+  "queries": [
+    ["payment", "P41", "payment P41 settled amount", ["amount"], "payment"],
+    ["refund", "R31", "refund R31 settled status", ["status"], "refund"],
+    ["shipping", "SH5", "parcel SH5 delivered", ["status","message"], "shipment"],
+    ["invoice", "B23", "invoice X07 B23 amount", ["amount","invoice"], "invoice"]
+  ]
+}

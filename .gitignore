@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.env
+data/generated/
+reports/
+.ruff_cache/
+.uv-cache/
+.local-services/
+frontend/node_modules/
+frontend/dist/
+.review-data/

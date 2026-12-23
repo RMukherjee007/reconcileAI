@@ -1,0 +1,820 @@
+{
+  "ledger": {
+    "settlement_after_void": {
+      "disposition": "withhold",
+      "issues": [
+        "incompatible_state"
+      ],
+      "legs": []
+    },
+    "void_after_settlement": {
+      "disposition": "review",
+      "issues": [],
+      "legs": [
+        {
+          "leg": "card",
+          "currency": "INR",
+          "captured": 300,
+          "refunded": 0,
+          "capture_reversed": 0,
+          "refund_reversed": 0,
+          "pending": 0,
+          "requested": 0,
+          "open_chargeback": 0,
+          "lost_exposure": 0,
+          "final_credit": 0,
+          "fees": 0,
+          "unrefunded": 300,
+          "citations": [
+            [
+              "ledger",
+              "main",
+              "s"
+            ]
+          ]
+        }
+      ]
+    },
+    "two_final_credits": {
+      "disposition": "escalate",
+      "issues": [
+        "aggregate_exposure"
+      ],
+      "legs": [
+        {
+          "leg": "card",
+          "currency": "INR",
+          "captured": 4500000,
+          "refunded": 0,
+          "capture_reversed": 0,
+          "refund_reversed": 0,
+          "pending": 0,
+          "requested": 0,
+          "open_chargeback": 0,
+          "lost_exposure": 0,
+          "final_credit": 8000000,
+          "fees": 0,
+          "unrefunded": 4500000,
+          "citations": [
+            [
+              "ledger",
+              "main",
+              "P"
+            ],
+            [
+              "ledger",
+              "main",
+              "A"
+            ],
+            [
+              "ledger",
+              "main",
+              "B"
+            ]
+          ]
+        }
+      ]
+    },
+    "different_coverage_account": {
+      "disposition": "withhold",
+      "issues": [
+        "coverage_required"
+      ],
+      "legs": [
+        {
+          "leg": "card",
+          "currency": "INR",
+          "captured": 4500000,
+          "refunded": 0,
+          "capture_reversed": 0,
+          "refund_reversed": 0,
+          "pending": 0,
+          "requested": 0,
+          "open_chargeback": 0,
+          "lost_exposure": 0,
+          "final_credit": 0,
+          "fees": 0,
+          "unrefunded": null,
+          "citations": [
+            [
+              "ledger",
+              "other",
+              "P"
+            ]
+          ]
+        }
+      ]
+    },
+    "pending_over_capture": {
+      "disposition": "escalate",
+      "issues": [
+        "pending_exceeds_available"
+      ],
+      "legs": [
+        {
+          "leg": "card",
+          "currency": "INR",
+          "captured": 4500000,
+          "refunded": 0,
+          "capture_reversed": 0,
+          "refund_reversed": 0,
+          "pending": 8000000,
+          "requested": 0,
+          "open_chargeback": 0,
+          "lost_exposure": 0,
+          "final_credit": 0,
+          "fees": 0,
+          "unrefunded": 4500000,
+          "citations": [
+            [
+              "ledger",
+              "main",
+              "P"
+            ],
+            [
+              "ledger",
+              "main",
+              "R"
+            ]
+          ]
+        }
+      ]
+    },
+    "source_authority": {
+      "disposition": "withhold",
+      "issues": [
+        "unauthorized_posting"
+      ],
+      "legs": []
+    }
+  },
+  "different_issuers": [],
+  "document_limit": {
+    "total": 1002,
+    "visible": 1002,
+    "last_included": true
+  },
+  "credit_projection": {
+    "final_credit": 8000000,
+    "disposition": "escalate",
+    "reasons": [
+      "ledger_review"
+    ],
+    "amounts": {
+      "captured": 4500000,
+      "refunded": 0,
+      "unrefunded": 4500000,
+      "pending": 0,
+      "open_chargeback": 0,
+      "final_credit": 8000000
+    }
+  },
+  "delivery": {
+    "future": {
+      "cutoff": "2026-01-08T00:00:00+00:00",
+      "disposition": "request_evidence",
+      "gaps": [
+        "delivery_confirmation"
+      ],
+      "displayed": []
+    },
+    "negative": {
+      "cutoff": "2026-01-08T00:00:00+00:00",
+      "disposition": "request_evidence",
+      "gaps": [
+        "delivery_confirmation"
+      ],
+      "displayed": [
+        {
+          "ref": "V1",
+          "kind": "delivery",
+          "occurred": "2026-01-05T00:00:00+00:00",
+          "recorded": "2026-01-05T00:00:00+00:00",
+          "source": "carrier",
+          "line": "phone",
+          "state": "verified"
+        }
+      ]
+    },
+    "incomplete": {
+      "cutoff": "2026-01-08T00:00:00+00:00",
+      "disposition": "request_evidence",
+      "gaps": [
+        "delivery_confirmation"
+      ],
+      "displayed": [
+        {
+          "ref": "V1",
+          "kind": "delivery",
+          "occurred": "2026-01-05T00:00:00+00:00",
+          "recorded": "2026-01-05T00:00:00+00:00",
+          "source": "carrier",
+          "line": "phone",
+          "state": "verified"
+        }
+      ]
+    }
+  },
+  "invalid_reference_metrics": {
+    "selective_accuracy": 0.0,
+    "post_unsupported_rate": 1.0,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0
+  },
+  "snapshot": {
+    "input_capture": 4500000,
+    "projected_capture": 4500100,
+    "execution": "partially_completed",
+    "disposition": "withhold",
+    "reported_captures": []
+  },
+  "lifecycle": {
+    "statuses": [
+      200,
+      200,
+      200
+    ],
+    "cutoff": "2026-01-08T00:00:00.000001+00:00",
+    "recorded": "2026-01-08T00:00:00.000001+00:00",
+    "versions": [
+      2,
+      3
+    ],
+    "pending": 0,
+    "restart": "ok"
+  },
+  "repeated_advance": {
+    "assigned_before": "noah",
+    "assigned_after": "noah",
+    "changed": [],
+    "original_reviewer_accept": 403
+  },
+  "policy": {
+    "applied": [
+      "receipt@2",
+      "review@1",
+      "redirect@1",
+      "filing@1"
+    ],
+    "effects": [
+      "signed_receipt",
+      "human_review",
+      "authorization_required",
+      "timely_filing"
+    ],
+    "cited_fields": [
+      "invoice",
+      "order"
+    ],
+    "purchase": "2026-07-01T00:00:00+00:00",
+    "timeline": [
+      [
+        "capture",
+        "2026-07-01T00:00:00+00:00"
+      ],
+      [
+        "coverage",
+        "2026-07-08T00:00:00+00:00"
+      ]
+    ],
+    "gaps": [
+      "signed_receipt"
+    ],
+    "disposition": "request_evidence",
+    "accept": 409
+  },
+  "ui": {
+    "report": [
+      "conflicting_provenance",
+      "verify_reuse"
+    ],
+    "observations": [
+      "conflicting_provenance",
+      "verify_reuse"
+    ],
+    "refund_rows": [
+      {
+        "ref": "R",
+        "kind": "refund",
+        "occurred": "2026-01-02T00:00:00+00:00",
+        "recorded": "2026-01-02T00:00:00+00:00",
+        "amount": 1000000,
+        "currency": "INR",
+        "source": "ledger",
+        "state": "settled",
+        "line": "phone"
+      }
+    ],
+    "hub_reasons": [
+      "truncated_path",
+      "verified_recipient"
+    ],
+    "hub_graph": [
+      {
+        "from": "RA-4141",
+        "to": "P",
+        "kind": "capture",
+        "source": "ledger",
+        "strength": "recorded"
+      },
+      {
+        "from": "artifact:e59fc0686df7a4ed815ef309ee99f207b98393e93398df9bf42de4811ec3433b",
+        "to": "claim:454f428dbcff7766453ca949ed997cc03bf702fb05694ab713fda96f0c4dbb2d",
+        "kind": "claim",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "dispute:12a09ab067d7b8fdfaa0cd63aaa26e67d3a4ca771fa265a009c2f36790f777d6",
+        "to": "invoice:5586e9fb07b092cb258a45be0cfaa7feda914bd98959f38186edb76d165669e2",
+        "kind": "invoice",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "dispute:12a09ab067d7b8fdfaa0cd63aaa26e67d3a4ca771fa265a009c2f36790f777d6",
+        "to": "artifact:e59fc0686df7a4ed815ef309ee99f207b98393e93398df9bf42de4811ec3433b",
+        "kind": "source",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "B",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "B",
+        "to": "A",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "2",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "3",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "4",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "5",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "6",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "7",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "8",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "9",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "10",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "11",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "12",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "13",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "14",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "15",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "16",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "17",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "18",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "19",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "20",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "21",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "22",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "23",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "24",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "25",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "26",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "27",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "28",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "29",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "30",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "31",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "32",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "33",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "34",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "35",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "36",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "37",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "38",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "39",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "40",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "41",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "42",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "43",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "44",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "45",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "46",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "47",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "48",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "49",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "50",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "51",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "52",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "53",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "54",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "55",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "56",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "57",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "58",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "59",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "60",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "61",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "62",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "63",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "A",
+        "to": "64",
+        "kind": "replaces",
+        "source": "I",
+        "strength": "recorded"
+      },
+      {
+        "from": "dispute:12a09ab067d7b8fdfaa0cd63aaa26e67d3a4ca771fa265a009c2f36790f777d6",
+        "to": "posting:e7e00c73065a640d162e56b631eb1087d37722e3e5a82f195a24145bd314829a",
+        "kind": "payment",
+        "source": "P",
+        "strength": "recorded"
+      }
+    ]
+  },
+  "replay": {
+    "equivalent": false,
+    "retrieval": [
+      "rules",
+      "keyword"
+    ],
+    "same_snapshot": false
+  },
+  "routing": {
+    "assign": 200,
+    "restrict": 200,
+    "assigned": null,
+    "maya_reopen": 403,
+    "noah_accept": 403
+  }
+}

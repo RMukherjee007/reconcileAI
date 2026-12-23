@@ -1,0 +1,16 @@
+**
+!backend/
+!backend/*.py
+!simulator/
+!simulator/*.py
+!examples/
+!examples/phase6/
+!examples/phase6/benchmark.json
+!frontend/
+!frontend/package*.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/src/
+!frontend/src/*
+!pyproject.toml
+!uv.lock

@@ -1,0 +1,5735 @@
+[
+  {
+    "case": "05aaf0e4e6dabdb7",
+    "cutoff": "2026-08-01T08:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-25T08:00:00+00:00",
+        "body": "orders | 2026-07-25 | zone-891 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-25T08:00:00+00:00",
+        "body": "ledger | 2026-07-25 | Settled Capture payment INR 27438.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-25T08:00:00+00:00",
+        "body": "issuer | 2026-07-25 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-27T08:00:00+00:00",
+        "body": "ledger | 2026-07-27 | Settled Refund refund-payment INR 6859.50",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-07-28T08:00:00+00:00",
+        "body": "ledger | 2026-07-27 | Settled Refund refund-payment INR 6859.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-29T08:00:00+00:00",
+        "body": "carrier | 2026-07-29 | zone-891 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-29T08:00:00+00:00",
+        "body": "carrier | 2026-07-29 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-31T08:00:00+00:00",
+        "body": "customer | 2026-07-31 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-31T08:00:00+00:00",
+        "body": "merchant | 2026-07-31 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "05aee324a0248d8e",
+    "cutoff": "2026-08-03T05:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-27T05:00:00+00:00",
+        "body": "orders | 2026-07-27 | Order zone-9342",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-27T05:00:00+00:00",
+        "body": "ledger | 2026-07-27 | payment | Settled Capture INR 30672.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-27T05:00:00+00:00",
+        "body": "issuer | 2026-07-27 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-31T05:00:00+00:00",
+        "body": "carrier | 2026-07-31 | Delivery Scan zone-9342",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-02T05:00:00+00:00",
+        "body": "customer | 2026-08-02 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-02T05:00:00+00:00",
+        "body": "merchant | 2026-08-02 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "08681304e255fbea",
+    "cutoff": "2026-07-25T23:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-18T23:00:00+00:00",
+        "body": "orders | 2026-07-18 | zone-8891 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-18T23:00:00+00:00",
+        "body": "ledger | 2026-07-18 | payment | Settled Capture INR 13488.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-18T23:00:00+00:00",
+        "body": "issuer | 2026-07-18 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-22T23:00:00+00:00",
+        "body": "carrier | 2026-07-22 | zone-8891 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-22T23:00:00+00:00",
+        "body": "carrier | 2026-07-22 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-24T23:00:00+00:00",
+        "body": "customer | 2026-07-24 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-24T23:00:00+00:00",
+        "body": "merchant | 2026-07-24 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "08fccda9501d62f9",
+    "cutoff": "2026-08-01T02:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-25T02:00:00+00:00",
+        "body": "orders | 2026-07-25 | zone-1893 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-25T02:00:00+00:00",
+        "body": "ledger | 2026-07-25 | payment | Settled Capture INR 65542.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-25T02:00:00+00:00",
+        "body": "issuer | 2026-07-25 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-29T02:00:00+00:00",
+        "body": "carrier | 2026-07-29 | Delivery Scan zone-1893",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-31T02:00:00+00:00",
+        "body": "customer | 2026-07-31 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-31T02:00:00+00:00",
+        "body": "merchant | 2026-07-31 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "0dcf1a3baa6db43e",
+    "cutoff": "2026-07-16T11:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-09T11:00:00+00:00",
+        "body": "orders | 2026-07-09 | zone-8552 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-09T11:00:00+00:00",
+        "body": "ledger | 2026-07-09 | Settled Capture payment INR 88057.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-09T11:00:00+00:00",
+        "body": "issuer | 2026-07-09 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-11T11:00:00+00:00",
+        "body": "ledger | 2026-07-11 | refund-payment | Settled Refund INR 44028.50",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-15T11:00:00+00:00",
+        "body": "customer | 2026-07-15 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-15T11:00:00+00:00",
+        "body": "merchant | 2026-07-15 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "110b780f14358f1b",
+    "cutoff": "2026-07-18T00:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-11T00:00:00+00:00",
+        "body": "orders | 2026-07-11 | Order zone-4085",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-11T00:00:00+00:00",
+        "body": "ledger | 2026-07-11 | Settled Capture payment INR 36366.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-11T00:00:00+00:00",
+        "body": "issuer | 2026-07-11 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-13T00:00:00+00:00",
+        "body": "ledger | 2026-07-13 | refund-payment | Settled Refund INR 18183.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-15T00:00:00+00:00",
+        "body": "carrier | 2026-07-15 | Delivery Scan zone-4085",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-15T00:00:00+00:00",
+        "body": "carrier | 2026-07-15 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-17T00:00:00+00:00",
+        "body": "customer | 2026-07-17 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-17T00:00:00+00:00",
+        "body": "merchant | 2026-07-17 | Our records show delivery.",
+        "version": 1
+      },
+      {
+        "ref": "L",
+        "source": "approved_aggregate",
+        "recorded": "2026-07-17T00:00:00+00:00",
+        "body": "Approved aggregate | invoice appears on another account",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "129f23db5e9cfe18",
+    "cutoff": "2026-07-26T10:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-19T10:00:00+00:00",
+        "body": "orders | 2026-07-19 | Order zone-2701",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-19T10:00:00+00:00",
+        "body": "ledger | 2026-07-19 | Settled Capture payment INR 49213.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-19T10:00:00+00:00",
+        "body": "issuer | 2026-07-19 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-25T10:00:00+00:00",
+        "body": "customer | 2026-07-25 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-25T10:00:00+00:00",
+        "body": "merchant | 2026-07-25 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "150108d5324d1bbc",
+    "cutoff": "2026-08-13T14:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-06T14:00:00+00:00",
+        "body": "orders | 2026-08-06 | Order zone-6315",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-06T14:00:00+00:00",
+        "body": "ledger | 2026-08-06 | Settled Capture payment INR 57661.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-06T14:00:00+00:00",
+        "body": "issuer | 2026-08-06 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-08T14:00:00+00:00",
+        "body": "ledger | 2026-08-08 | Settled Refund refund-payment INR 14415.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-10T14:00:00+00:00",
+        "body": "carrier | 2026-08-10 | Delivery Scan zone-6315",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-10T14:00:00+00:00",
+        "body": "carrier | 2026-08-10 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-12T14:00:00+00:00",
+        "body": "customer | 2026-08-12 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-12T14:00:00+00:00",
+        "body": "merchant | 2026-08-12 | Our records show delivery.",
+        "version": 1
+      },
+      {
+        "ref": "L",
+        "source": "approved_aggregate",
+        "recorded": "2026-08-12T14:00:00+00:00",
+        "body": "Approved aggregate | invoice appears on another account",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "17f692bf12170fc2",
+    "cutoff": "2026-07-29T10:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-22T10:00:00+00:00",
+        "body": "orders | 2026-07-22 | Order zone-1296",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-22T10:00:00+00:00",
+        "body": "ledger | 2026-07-22 | payment | Settled Capture INR 68406.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-22T10:00:00+00:00",
+        "body": "issuer | 2026-07-22 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-26T10:00:00+00:00",
+        "body": "carrier | 2026-07-26 | zone-1296 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-28T10:00:00+00:00",
+        "body": "customer | 2026-07-28 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-28T10:00:00+00:00",
+        "body": "merchant | 2026-07-28 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "1bcff6419f92fbc8",
+    "cutoff": "2026-07-11T09:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-04T09:00:00+00:00",
+        "body": "orders | 2026-07-04 | zone-9078 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-04T09:00:00+00:00",
+        "body": "ledger | 2026-07-04 | payment | Settled Capture INR 28588.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-04T09:00:00+00:00",
+        "body": "issuer | 2026-07-04 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-08T09:00:00+00:00",
+        "body": "carrier | 2026-07-08 | Delivery Scan zone-9078",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-10T09:00:00+00:00",
+        "body": "customer | 2026-07-10 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-10T09:00:00+00:00",
+        "body": "merchant | 2026-07-10 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "1d75415423df0bf0",
+    "cutoff": "2026-07-09T07:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-02T07:00:00+00:00",
+        "body": "orders | 2026-07-02 | Order zone-2089",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-02T07:00:00+00:00",
+        "body": "ledger | 2026-07-02 | Settled Capture payment INR 7831.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-02T07:00:00+00:00",
+        "body": "issuer | 2026-07-02 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-04T07:00:00+00:00",
+        "body": "ledger | 2026-07-04 | refund-payment | Settled Refund INR 1957.75",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-07-05T07:00:00+00:00",
+        "body": "ledger | 2026-07-04 | Settled Refund refund-payment INR 1957.75",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-06T07:00:00+00:00",
+        "body": "carrier | 2026-07-06 | zone-2089 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-06T07:00:00+00:00",
+        "body": "carrier | 2026-07-06 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-08T07:00:00+00:00",
+        "body": "customer | 2026-07-08 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-08T07:00:00+00:00",
+        "body": "merchant | 2026-07-08 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "1f678c0d8a534f62",
+    "cutoff": "2026-07-26T13:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-19T13:00:00+00:00",
+        "body": "orders | 2026-07-19 | Order zone-9565",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-19T13:00:00+00:00",
+        "body": "ledger | 2026-07-19 | Settled Capture payment INR 23172.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-19T13:00:00+00:00",
+        "body": "issuer | 2026-07-19 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-21T13:00:00+00:00",
+        "body": "ledger | 2026-07-21 | Settled Refund refund-payment INR 5793.00",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-07-22T13:00:00+00:00",
+        "body": "ledger | 2026-07-21 | refund-payment | Settled Refund INR 5793.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-23T13:00:00+00:00",
+        "body": "carrier | 2026-07-23 | zone-9565 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-23T13:00:00+00:00",
+        "body": "carrier | 2026-07-23 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-25T13:00:00+00:00",
+        "body": "customer | 2026-07-25 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-25T13:00:00+00:00",
+        "body": "merchant | 2026-07-25 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "233fd9d3e4eb6bce",
+    "cutoff": "2026-08-11T19:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-04T19:00:00+00:00",
+        "body": "orders | 2026-08-04 | zone-1842 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-04T19:00:00+00:00",
+        "body": "ledger | 2026-08-04 | Settled Capture payment INR 17580.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-04T19:00:00+00:00",
+        "body": "issuer | 2026-08-04 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-06T19:00:00+00:00",
+        "body": "ledger | 2026-08-06 | refund-payment | Settled Refund INR 4395.00",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-08-07T19:00:00+00:00",
+        "body": "ledger | 2026-08-06 | refund-payment | Settled Refund INR 4395.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-08T19:00:00+00:00",
+        "body": "carrier | 2026-08-08 | Delivery Scan zone-1842",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-08T19:00:00+00:00",
+        "body": "carrier | 2026-08-08 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-10T19:00:00+00:00",
+        "body": "customer | 2026-08-10 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-10T19:00:00+00:00",
+        "body": "merchant | 2026-08-10 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "26a86926045463f0",
+    "cutoff": "2026-07-17T17:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-10T17:00:00+00:00",
+        "body": "orders | 2026-07-10 | Order zone-3460",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-10T17:00:00+00:00",
+        "body": "ledger | 2026-07-10 | payment | Settled Capture INR 76540.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-10T17:00:00+00:00",
+        "body": "issuer | 2026-07-10 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-12T17:00:00+00:00",
+        "body": "ledger | 2026-07-12 | refund-payment | Settled Refund INR 19135.00",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-07-13T17:00:00+00:00",
+        "body": "ledger | 2026-07-12 | refund-payment | Settled Refund INR 19135.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-14T17:00:00+00:00",
+        "body": "carrier | 2026-07-14 | zone-3460 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-14T17:00:00+00:00",
+        "body": "carrier | 2026-07-14 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-16T17:00:00+00:00",
+        "body": "customer | 2026-07-16 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-16T17:00:00+00:00",
+        "body": "merchant | 2026-07-16 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "2c84a3d42255336e",
+    "cutoff": "2026-07-27T06:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-20T06:00:00+00:00",
+        "body": "orders | 2026-07-20 | zone-3950 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-20T06:00:00+00:00",
+        "body": "ledger | 2026-07-20 | Settled Capture payment INR 37925.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-20T06:00:00+00:00",
+        "body": "issuer | 2026-07-20 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-22T06:00:00+00:00",
+        "body": "ledger | 2026-07-22 | Settled Refund refund-payment INR 18962.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-24T06:00:00+00:00",
+        "body": "carrier | 2026-07-24 | zone-3950 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-26T06:00:00+00:00",
+        "body": "customer | 2026-07-26 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-26T06:00:00+00:00",
+        "body": "merchant | 2026-07-26 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "2e512d016c13f14d",
+    "cutoff": "2026-07-10T06:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-03T06:00:00+00:00",
+        "body": "orders | 2026-07-03 | zone-3266 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-03T06:00:00+00:00",
+        "body": "ledger | 2026-07-03 | Settled Capture payment INR 43150.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-03T06:00:00+00:00",
+        "body": "issuer | 2026-07-03 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-05T06:00:00+00:00",
+        "body": "ledger | 2026-07-05 | refund-payment | Settled Refund INR 10787.50",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-09T06:00:00+00:00",
+        "body": "customer | 2026-07-09 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-09T06:00:00+00:00",
+        "body": "merchant | 2026-07-09 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "2f8a74bd334be289",
+    "cutoff": "2026-07-09T05:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-02T05:00:00+00:00",
+        "body": "orders | 2026-07-02 | zone-8957 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-02T05:00:00+00:00",
+        "body": "ledger | 2026-07-02 | Settled Capture payment INR 78766.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-02T05:00:00+00:00",
+        "body": "issuer | 2026-07-02 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-06T05:00:00+00:00",
+        "body": "carrier | 2026-07-06 | Delivery Scan zone-8957",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-06T05:00:00+00:00",
+        "body": "carrier | 2026-07-06 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-08T05:00:00+00:00",
+        "body": "customer | 2026-07-08 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-08T05:00:00+00:00",
+        "body": "merchant | 2026-07-08 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "2fe7dec5947719df",
+    "cutoff": "2026-07-25T09:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-18T09:00:00+00:00",
+        "body": "orders | 2026-07-18 | zone-522 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-18T09:00:00+00:00",
+        "body": "ledger | 2026-07-18 | Settled Capture payment INR 62981.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-18T09:00:00+00:00",
+        "body": "issuer | 2026-07-18 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-20T09:00:00+00:00",
+        "body": "ledger | 2026-07-20 | Settled Refund refund-payment INR 15745.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-22T09:00:00+00:00",
+        "body": "carrier | 2026-07-22 | zone-522 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-24T09:00:00+00:00",
+        "body": "customer | 2026-07-24 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-24T09:00:00+00:00",
+        "body": "merchant | 2026-07-24 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "33535dd2aee0a9e5",
+    "cutoff": "2026-08-12T04:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-05T04:00:00+00:00",
+        "body": "orders | 2026-08-05 | Order zone-7814",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-05T04:00:00+00:00",
+        "body": "ledger | 2026-08-05 | payment | Settled Capture INR 19342.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-05T04:00:00+00:00",
+        "body": "issuer | 2026-08-05 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-07T04:00:00+00:00",
+        "body": "ledger | 2026-08-07 | Settled Refund refund-payment INR 4835.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-09T04:00:00+00:00",
+        "body": "carrier | 2026-08-09 | zone-7814 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-11T04:00:00+00:00",
+        "body": "customer | 2026-08-11 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-11T04:00:00+00:00",
+        "body": "merchant | 2026-08-11 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "37efc5dc231b9597",
+    "cutoff": "2026-07-21T04:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-14T04:00:00+00:00",
+        "body": "orders | 2026-07-14 | zone-3081 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-14T04:00:00+00:00",
+        "body": "ledger | 2026-07-14 | Settled Capture payment INR 16867.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-14T04:00:00+00:00",
+        "body": "issuer | 2026-07-14 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-16T04:00:00+00:00",
+        "body": "ledger | 2026-07-16 | refund-payment | Settled Refund INR 4216.75",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-20T04:00:00+00:00",
+        "body": "customer | 2026-07-20 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-20T04:00:00+00:00",
+        "body": "merchant | 2026-07-20 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "3bb44b4d7c14a95e",
+    "cutoff": "2026-08-15T08:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-08T08:00:00+00:00",
+        "body": "orders | 2026-08-08 | zone-2079 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-08T08:00:00+00:00",
+        "body": "ledger | 2026-08-08 | payment | Settled Capture INR 26590.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-08T08:00:00+00:00",
+        "body": "issuer | 2026-08-08 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-12T08:00:00+00:00",
+        "body": "carrier | 2026-08-12 | zone-2079 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-12T08:00:00+00:00",
+        "body": "carrier | 2026-08-12 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-14T08:00:00+00:00",
+        "body": "customer | 2026-08-14 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-14T08:00:00+00:00",
+        "body": "merchant | 2026-08-14 | Our records show delivery.",
+        "version": 1
+      },
+      {
+        "ref": "L",
+        "source": "approved_aggregate",
+        "recorded": "2026-08-14T08:00:00+00:00",
+        "body": "Approved aggregate | invoice appears on another account",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "3e110b5cf4a012a3",
+    "cutoff": "2026-07-14T03:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-07T03:00:00+00:00",
+        "body": "orders | 2026-07-07 | zone-3619 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-07T03:00:00+00:00",
+        "body": "ledger | 2026-07-07 | Settled Capture payment INR 79661.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-07T03:00:00+00:00",
+        "body": "issuer | 2026-07-07 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-09T03:00:00+00:00",
+        "body": "ledger | 2026-07-09 | refund-payment | Settled Refund INR 39830.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-11T03:00:00+00:00",
+        "body": "carrier | 2026-07-11 | Delivery Scan zone-8545",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-13T03:00:00+00:00",
+        "body": "customer | 2026-07-13 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-13T03:00:00+00:00",
+        "body": "merchant | 2026-07-13 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "3ed1d9b5812287f3",
+    "cutoff": "2026-08-11T18:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-04T18:00:00+00:00",
+        "body": "orders | 2026-08-04 | zone-6574 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-04T18:00:00+00:00",
+        "body": "ledger | 2026-08-04 | Settled Capture payment INR 13312.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-04T18:00:00+00:00",
+        "body": "issuer | 2026-08-04 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-06T18:00:00+00:00",
+        "body": "ledger | 2026-08-06 | refund-payment | Settled Refund INR 3328.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-08T18:00:00+00:00",
+        "body": "carrier | 2026-08-08 | Delivery Scan zone-6574",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-08T18:00:00+00:00",
+        "body": "carrier | 2026-08-08 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-10T18:00:00+00:00",
+        "body": "customer | 2026-08-10 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-10T18:00:00+00:00",
+        "body": "merchant | 2026-08-10 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "450e00491be97168",
+    "cutoff": "2026-07-20T18:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-13T18:00:00+00:00",
+        "body": "orders | 2026-07-13 | Order zone-985",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-13T18:00:00+00:00",
+        "body": "ledger | 2026-07-13 | payment | Settled Capture INR 21549.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-13T18:00:00+00:00",
+        "body": "issuer | 2026-07-13 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-19T18:00:00+00:00",
+        "body": "customer | 2026-07-19 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-19T18:00:00+00:00",
+        "body": "merchant | 2026-07-19 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "45582f8da566a104",
+    "cutoff": "2026-07-19T14:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-12T14:00:00+00:00",
+        "body": "orders | 2026-07-12 | Order zone-2751",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-12T14:00:00+00:00",
+        "body": "ledger | 2026-07-12 | Settled Capture payment INR 59385.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-12T14:00:00+00:00",
+        "body": "issuer | 2026-07-12 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-16T14:00:00+00:00",
+        "body": "carrier | 2026-07-16 | zone-2751 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-16T14:00:00+00:00",
+        "body": "carrier | 2026-07-16 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-18T14:00:00+00:00",
+        "body": "customer | 2026-07-18 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-18T14:00:00+00:00",
+        "body": "merchant | 2026-07-18 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "4d3ec0857611a71c",
+    "cutoff": "2026-07-26T09:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-19T09:00:00+00:00",
+        "body": "orders | 2026-07-19 | Order zone-5409",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-19T09:00:00+00:00",
+        "body": "ledger | 2026-07-19 | payment | Settled Capture INR 73547.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-19T09:00:00+00:00",
+        "body": "issuer | 2026-07-19 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-23T09:00:00+00:00",
+        "body": "carrier | 2026-07-23 | zone-6459 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-25T09:00:00+00:00",
+        "body": "customer | 2026-07-25 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-25T09:00:00+00:00",
+        "body": "merchant | 2026-07-25 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "4d4ddf73872473d8",
+    "cutoff": "2026-07-16T18:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-09T18:00:00+00:00",
+        "body": "orders | 2026-07-09 | zone-4555 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-09T18:00:00+00:00",
+        "body": "ledger | 2026-07-09 | payment | Settled Capture INR 24871.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-09T18:00:00+00:00",
+        "body": "issuer | 2026-07-09 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-11T18:00:00+00:00",
+        "body": "ledger | 2026-07-11 | Settled Refund refund-payment INR 6217.75",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-13T18:00:00+00:00",
+        "body": "carrier | 2026-07-13 | zone-4555 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-13T18:00:00+00:00",
+        "body": "carrier | 2026-07-13 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-15T18:00:00+00:00",
+        "body": "customer | 2026-07-15 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-15T18:00:00+00:00",
+        "body": "merchant | 2026-07-15 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "551becf7a09f37b1",
+    "cutoff": "2026-08-15T13:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-08T13:00:00+00:00",
+        "body": "orders | 2026-08-08 | Order zone-2665",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-08T13:00:00+00:00",
+        "body": "ledger | 2026-08-08 | payment | Settled Capture INR 19732.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-08T13:00:00+00:00",
+        "body": "issuer | 2026-08-08 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-10T13:00:00+00:00",
+        "body": "ledger | 2026-08-10 | refund-payment | Settled Refund INR 9866.00",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-14T13:00:00+00:00",
+        "body": "customer | 2026-08-14 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-14T13:00:00+00:00",
+        "body": "merchant | 2026-08-14 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "567991b1ebfd1cf5",
+    "cutoff": "2026-08-08T07:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-01T07:00:00+00:00",
+        "body": "orders | 2026-08-01 | Order zone-3840",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-01T07:00:00+00:00",
+        "body": "ledger | 2026-08-01 | Settled Capture payment INR 38137.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-01T07:00:00+00:00",
+        "body": "issuer | 2026-08-01 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-05T07:00:00+00:00",
+        "body": "carrier | 2026-08-05 | zone-3840 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-05T07:00:00+00:00",
+        "body": "carrier | 2026-08-05 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-07T07:00:00+00:00",
+        "body": "customer | 2026-08-07 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-07T07:00:00+00:00",
+        "body": "merchant | 2026-08-07 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "5a151d2eb11d4e03",
+    "cutoff": "2026-08-09T12:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-02T12:00:00+00:00",
+        "body": "orders | 2026-08-02 | zone-2873 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-02T12:00:00+00:00",
+        "body": "ledger | 2026-08-02 | payment | Settled Capture INR 45194.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-02T12:00:00+00:00",
+        "body": "issuer | 2026-08-02 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-04T12:00:00+00:00",
+        "body": "ledger | 2026-08-04 | Settled Refund refund-payment INR 22597.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-06T12:00:00+00:00",
+        "body": "carrier | 2026-08-06 | zone-2873 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-06T12:00:00+00:00",
+        "body": "carrier | 2026-08-06 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-08T12:00:00+00:00",
+        "body": "customer | 2026-08-08 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-08T12:00:00+00:00",
+        "body": "merchant | 2026-08-08 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "5fa5e066985fa74f",
+    "cutoff": "2026-07-11T07:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-04T07:00:00+00:00",
+        "body": "orders | 2026-07-04 | zone-4186 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-04T07:00:00+00:00",
+        "body": "ledger | 2026-07-04 | payment | Settled Capture INR 50255.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-04T07:00:00+00:00",
+        "body": "issuer | 2026-07-04 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-06T07:00:00+00:00",
+        "body": "ledger | 2026-07-06 | Settled Refund refund-payment INR 12563.75",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-08T07:00:00+00:00",
+        "body": "carrier | 2026-07-08 | zone-4186 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-10T07:00:00+00:00",
+        "body": "customer | 2026-07-10 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-10T07:00:00+00:00",
+        "body": "merchant | 2026-07-10 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "5fb6803857bda4ed",
+    "cutoff": "2026-08-15T12:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-08T12:00:00+00:00",
+        "body": "orders | 2026-08-08 | Order zone-6353",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-08T12:00:00+00:00",
+        "body": "ledger | 2026-08-08 | Settled Capture payment INR 47411.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-08T12:00:00+00:00",
+        "body": "issuer | 2026-08-08 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-10T12:00:00+00:00",
+        "body": "ledger | 2026-08-10 | refund-payment | Settled Refund INR 11852.75",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-12T12:00:00+00:00",
+        "body": "carrier | 2026-08-12 | Delivery Scan zone-6353",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-12T12:00:00+00:00",
+        "body": "carrier | 2026-08-12 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-14T12:00:00+00:00",
+        "body": "customer | 2026-08-14 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-14T12:00:00+00:00",
+        "body": "merchant | 2026-08-14 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "60a60efaa917504b",
+    "cutoff": "2026-07-27T18:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-20T18:00:00+00:00",
+        "body": "orders | 2026-07-20 | Order zone-4004",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-20T18:00:00+00:00",
+        "body": "ledger | 2026-07-20 | payment | Settled Capture INR 21649.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-20T18:00:00+00:00",
+        "body": "issuer | 2026-07-20 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-22T18:00:00+00:00",
+        "body": "ledger | 2026-07-22 | refund-payment | Settled Refund INR 5412.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-24T18:00:00+00:00",
+        "body": "carrier | 2026-07-24 | Delivery Scan zone-4004",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-24T18:00:00+00:00",
+        "body": "carrier | 2026-07-24 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-26T18:00:00+00:00",
+        "body": "customer | 2026-07-26 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-26T18:00:00+00:00",
+        "body": "merchant | 2026-07-26 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "619dc30d996ed871",
+    "cutoff": "2026-07-24T22:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-17T22:00:00+00:00",
+        "body": "orders | 2026-07-17 | zone-7898 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-17T22:00:00+00:00",
+        "body": "ledger | 2026-07-17 | payment | Settled Capture INR 52773.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-17T22:00:00+00:00",
+        "body": "issuer | 2026-07-17 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-19T22:00:00+00:00",
+        "body": "ledger | 2026-07-19 | refund-payment | Settled Refund INR 13193.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-21T22:00:00+00:00",
+        "body": "carrier | 2026-07-21 | zone-7898 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-21T22:00:00+00:00",
+        "body": "carrier | 2026-07-21 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-23T22:00:00+00:00",
+        "body": "customer | 2026-07-23 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-23T22:00:00+00:00",
+        "body": "merchant | 2026-07-23 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "61bc1f4a18e4ca8b",
+    "cutoff": "2026-08-15T09:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-08T09:00:00+00:00",
+        "body": "orders | 2026-08-08 | Order zone-1595",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-08T09:00:00+00:00",
+        "body": "ledger | 2026-08-08 | Settled Capture payment INR 46134.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-08T09:00:00+00:00",
+        "body": "issuer | 2026-08-08 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-12T09:00:00+00:00",
+        "body": "carrier | 2026-08-12 | zone-1595 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-14T09:00:00+00:00",
+        "body": "customer | 2026-08-14 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-14T09:00:00+00:00",
+        "body": "merchant | 2026-08-14 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "6bc98ae4b0d7faaf",
+    "cutoff": "2026-08-08T09:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-01T09:00:00+00:00",
+        "body": "orders | 2026-08-01 | Order zone-6354",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-01T09:00:00+00:00",
+        "body": "ledger | 2026-08-01 | payment | Settled Capture INR 37898.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-01T09:00:00+00:00",
+        "body": "issuer | 2026-08-01 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-03T09:00:00+00:00",
+        "body": "ledger | 2026-08-03 | Settled Refund refund-payment INR 9474.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-05T09:00:00+00:00",
+        "body": "carrier | 2026-08-05 | zone-7077 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-07T09:00:00+00:00",
+        "body": "customer | 2026-08-07 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-07T09:00:00+00:00",
+        "body": "merchant | 2026-08-07 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "6fc874e75487cef4",
+    "cutoff": "2026-07-15T22:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-08T22:00:00+00:00",
+        "body": "orders | 2026-07-08 | zone-3787 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-08T22:00:00+00:00",
+        "body": "ledger | 2026-07-08 | Settled Capture payment INR 11549.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-08T22:00:00+00:00",
+        "body": "issuer | 2026-07-08 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-10T22:00:00+00:00",
+        "body": "ledger | 2026-07-10 | Settled Refund refund-payment INR 2887.25",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-07-11T22:00:00+00:00",
+        "body": "ledger | 2026-07-10 | refund-payment | Settled Refund INR 2887.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-12T22:00:00+00:00",
+        "body": "carrier | 2026-07-12 | Delivery Scan zone-3787",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-12T22:00:00+00:00",
+        "body": "carrier | 2026-07-12 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-14T22:00:00+00:00",
+        "body": "customer | 2026-07-14 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-14T22:00:00+00:00",
+        "body": "merchant | 2026-07-14 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "74c93091cf16f48e",
+    "cutoff": "2026-07-22T02:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-15T02:00:00+00:00",
+        "body": "orders | 2026-07-15 | Order zone-6107",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-15T02:00:00+00:00",
+        "body": "ledger | 2026-07-15 | payment | Settled Capture INR 59756.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-15T02:00:00+00:00",
+        "body": "issuer | 2026-07-15 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-17T02:00:00+00:00",
+        "body": "ledger | 2026-07-17 | refund-payment | Settled Refund INR 14939.00",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-07-18T02:00:00+00:00",
+        "body": "ledger | 2026-07-17 | refund-payment | Settled Refund INR 14939.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-19T02:00:00+00:00",
+        "body": "carrier | 2026-07-19 | Delivery Scan zone-6107",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-19T02:00:00+00:00",
+        "body": "carrier | 2026-07-19 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-21T02:00:00+00:00",
+        "body": "customer | 2026-07-21 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-21T02:00:00+00:00",
+        "body": "merchant | 2026-07-21 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "75ddef3b5764e1cc",
+    "cutoff": "2026-07-11T04:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-04T04:00:00+00:00",
+        "body": "orders | 2026-07-04 | zone-1616 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-04T04:00:00+00:00",
+        "body": "ledger | 2026-07-04 | Settled Capture payment INR 3777.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-04T04:00:00+00:00",
+        "body": "issuer | 2026-07-04 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-06T04:00:00+00:00",
+        "body": "ledger | 2026-07-06 | refund-payment | Settled Refund INR 1888.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-08T04:00:00+00:00",
+        "body": "carrier | 2026-07-08 | zone-1616 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-10T04:00:00+00:00",
+        "body": "customer | 2026-07-10 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-10T04:00:00+00:00",
+        "body": "merchant | 2026-07-10 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "7a7c0fca2b76dc68",
+    "cutoff": "2026-07-15T11:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-08T11:00:00+00:00",
+        "body": "orders | 2026-07-08 | Order zone-9052",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-08T11:00:00+00:00",
+        "body": "ledger | 2026-07-08 | Settled Capture payment INR 81763.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-08T11:00:00+00:00",
+        "body": "issuer | 2026-07-08 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-10T11:00:00+00:00",
+        "body": "ledger | 2026-07-10 | refund-payment | Settled Refund INR 20440.75",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-07-11T11:00:00+00:00",
+        "body": "ledger | 2026-07-10 | refund-payment | Settled Refund INR 20440.75",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-12T11:00:00+00:00",
+        "body": "carrier | 2026-07-12 | zone-9052 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-12T11:00:00+00:00",
+        "body": "carrier | 2026-07-12 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-14T11:00:00+00:00",
+        "body": "customer | 2026-07-14 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-14T11:00:00+00:00",
+        "body": "merchant | 2026-07-14 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "7c3189ca53fd33ba",
+    "cutoff": "2026-07-13T10:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-06T10:00:00+00:00",
+        "body": "orders | 2026-07-06 | zone-9420 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-06T10:00:00+00:00",
+        "body": "ledger | 2026-07-06 | payment | Settled Capture INR 94889.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-06T10:00:00+00:00",
+        "body": "issuer | 2026-07-06 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-08T10:00:00+00:00",
+        "body": "ledger | 2026-07-08 | refund-payment | Settled Refund INR 47444.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-10T10:00:00+00:00",
+        "body": "carrier | 2026-07-10 | Delivery Scan zone-9420",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-12T10:00:00+00:00",
+        "body": "customer | 2026-07-12 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-12T10:00:00+00:00",
+        "body": "merchant | 2026-07-12 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "7ca693bf0ef4f1c5",
+    "cutoff": "2026-08-09T06:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-02T06:00:00+00:00",
+        "body": "orders | 2026-08-02 | zone-3424 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-02T06:00:00+00:00",
+        "body": "ledger | 2026-08-02 | Settled Capture payment INR 28958.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-02T06:00:00+00:00",
+        "body": "issuer | 2026-08-02 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-04T06:00:00+00:00",
+        "body": "ledger | 2026-08-04 | refund-payment | Settled Refund INR 14479.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-06T06:00:00+00:00",
+        "body": "carrier | 2026-08-06 | Delivery Scan zone-3424",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-08T06:00:00+00:00",
+        "body": "customer | 2026-08-08 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-08T06:00:00+00:00",
+        "body": "merchant | 2026-08-08 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "7dd8a33765ddfb58",
+    "cutoff": "2026-07-27T16:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-20T16:00:00+00:00",
+        "body": "orders | 2026-07-20 | zone-1182 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-20T16:00:00+00:00",
+        "body": "ledger | 2026-07-20 | Settled Capture payment INR 81915.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-20T16:00:00+00:00",
+        "body": "issuer | 2026-07-20 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-22T16:00:00+00:00",
+        "body": "ledger | 2026-07-22 | refund-payment | Settled Refund INR 20478.75",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-24T16:00:00+00:00",
+        "body": "carrier | 2026-07-24 | zone-1182 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-24T16:00:00+00:00",
+        "body": "carrier | 2026-07-24 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-26T16:00:00+00:00",
+        "body": "customer | 2026-07-26 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-26T16:00:00+00:00",
+        "body": "merchant | 2026-07-26 | Our records show delivery.",
+        "version": 1
+      },
+      {
+        "ref": "L",
+        "source": "approved_aggregate",
+        "recorded": "2026-07-26T16:00:00+00:00",
+        "body": "Approved aggregate | invoice appears on another account",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "80c5d331ab830b4d",
+    "cutoff": "2026-07-10T14:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-03T14:00:00+00:00",
+        "body": "orders | 2026-07-03 | Order zone-7745",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-03T14:00:00+00:00",
+        "body": "ledger | 2026-07-03 | payment | Settled Capture INR 18814.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-03T14:00:00+00:00",
+        "body": "issuer | 2026-07-03 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-07T14:00:00+00:00",
+        "body": "carrier | 2026-07-07 | zone-7745 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-07T14:00:00+00:00",
+        "body": "carrier | 2026-07-07 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-09T14:00:00+00:00",
+        "body": "customer | 2026-07-09 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-09T14:00:00+00:00",
+        "body": "merchant | 2026-07-09 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "84b02bdbe77d9e86",
+    "cutoff": "2026-08-01T16:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-25T16:00:00+00:00",
+        "body": "orders | 2026-07-25 | Order zone-9301",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-25T16:00:00+00:00",
+        "body": "ledger | 2026-07-25 | Settled Capture payment INR 81809.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-25T16:00:00+00:00",
+        "body": "issuer | 2026-07-25 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-27T16:00:00+00:00",
+        "body": "ledger | 2026-07-27 | refund-payment | Settled Refund INR 40904.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-29T16:00:00+00:00",
+        "body": "carrier | 2026-07-29 | Delivery Scan zone-9301",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-29T16:00:00+00:00",
+        "body": "carrier | 2026-07-29 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-31T16:00:00+00:00",
+        "body": "customer | 2026-07-31 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-31T16:00:00+00:00",
+        "body": "merchant | 2026-07-31 | Our records show delivery.",
+        "version": 1
+      },
+      {
+        "ref": "L",
+        "source": "approved_aggregate",
+        "recorded": "2026-07-31T16:00:00+00:00",
+        "body": "Approved aggregate | invoice appears on another account",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "86ab90a2de865c1a",
+    "cutoff": "2026-07-15T12:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-08T12:00:00+00:00",
+        "body": "orders | 2026-07-08 | zone-5871 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-08T12:00:00+00:00",
+        "body": "ledger | 2026-07-08 | Settled Capture payment INR 81746.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-08T12:00:00+00:00",
+        "body": "issuer | 2026-07-08 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-10T12:00:00+00:00",
+        "body": "ledger | 2026-07-10 | Settled Refund refund-payment INR 20436.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-12T12:00:00+00:00",
+        "body": "carrier | 2026-07-12 | zone-5871 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-14T12:00:00+00:00",
+        "body": "customer | 2026-07-14 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-14T12:00:00+00:00",
+        "body": "merchant | 2026-07-14 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "8846d42449e4f7dc",
+    "cutoff": "2026-08-11T16:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-04T16:00:00+00:00",
+        "body": "orders | 2026-08-04 | zone-8636 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-04T16:00:00+00:00",
+        "body": "ledger | 2026-08-04 | payment | Settled Capture INR 67382.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-04T16:00:00+00:00",
+        "body": "issuer | 2026-08-04 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-08T16:00:00+00:00",
+        "body": "carrier | 2026-08-08 | Delivery Scan zone-8636",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-10T16:00:00+00:00",
+        "body": "customer | 2026-08-10 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-10T16:00:00+00:00",
+        "body": "merchant | 2026-08-10 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "89feabb52f7bf2c8",
+    "cutoff": "2026-07-27T04:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-20T04:00:00+00:00",
+        "body": "orders | 2026-07-20 | Order zone-574",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-20T04:00:00+00:00",
+        "body": "ledger | 2026-07-20 | payment | Settled Capture INR 8477.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-20T04:00:00+00:00",
+        "body": "issuer | 2026-07-20 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-22T04:00:00+00:00",
+        "body": "ledger | 2026-07-22 | refund-payment | Settled Refund INR 2119.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-24T04:00:00+00:00",
+        "body": "carrier | 2026-07-24 | zone-574 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-24T04:00:00+00:00",
+        "body": "carrier | 2026-07-24 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-26T04:00:00+00:00",
+        "body": "customer | 2026-07-26 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-26T04:00:00+00:00",
+        "body": "merchant | 2026-07-26 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "8a16e60a13557647",
+    "cutoff": "2026-07-29T17:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-22T17:00:00+00:00",
+        "body": "orders | 2026-07-22 | zone-2841 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-22T17:00:00+00:00",
+        "body": "ledger | 2026-07-22 | payment | Settled Capture INR 47608.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-22T17:00:00+00:00",
+        "body": "issuer | 2026-07-22 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-24T17:00:00+00:00",
+        "body": "ledger | 2026-07-24 | Settled Refund refund-payment INR 11902.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-26T17:00:00+00:00",
+        "body": "carrier | 2026-07-26 | Delivery Scan zone-8030",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-28T17:00:00+00:00",
+        "body": "customer | 2026-07-28 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-28T17:00:00+00:00",
+        "body": "merchant | 2026-07-28 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "8a25720d6ab0482f",
+    "cutoff": "2026-07-24T12:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-17T12:00:00+00:00",
+        "body": "orders | 2026-07-17 | zone-5009 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-17T12:00:00+00:00",
+        "body": "ledger | 2026-07-17 | Settled Capture payment INR 15660.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-17T12:00:00+00:00",
+        "body": "issuer | 2026-07-17 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-21T12:00:00+00:00",
+        "body": "carrier | 2026-07-21 | Delivery Scan zone-5009",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-21T12:00:00+00:00",
+        "body": "carrier | 2026-07-21 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-23T12:00:00+00:00",
+        "body": "customer | 2026-07-23 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-23T12:00:00+00:00",
+        "body": "merchant | 2026-07-23 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "8b22e80b041d4253",
+    "cutoff": "2026-07-25T08:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-18T08:00:00+00:00",
+        "body": "orders | 2026-07-18 | zone-2191 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-18T08:00:00+00:00",
+        "body": "ledger | 2026-07-18 | payment | Settled Capture INR 24092.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-18T08:00:00+00:00",
+        "body": "issuer | 2026-07-18 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-20T08:00:00+00:00",
+        "body": "ledger | 2026-07-20 | Settled Refund refund-payment INR 12046.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-22T08:00:00+00:00",
+        "body": "carrier | 2026-07-22 | Delivery Scan zone-2191",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-24T08:00:00+00:00",
+        "body": "customer | 2026-07-24 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-24T08:00:00+00:00",
+        "body": "merchant | 2026-07-24 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "8e7a894d9e583a18",
+    "cutoff": "2026-07-07T02:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-06-30T02:00:00+00:00",
+        "body": "orders | 2026-06-30 | Order zone-6105",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-06-30T02:00:00+00:00",
+        "body": "ledger | 2026-06-30 | Settled Capture payment INR 81145.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-06-30T02:00:00+00:00",
+        "body": "issuer | 2026-06-30 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-02T02:00:00+00:00",
+        "body": "ledger | 2026-07-02 | refund-payment | Settled Refund INR 20286.25",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-07-03T02:00:00+00:00",
+        "body": "ledger | 2026-07-02 | refund-payment | Settled Refund INR 20286.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-04T02:00:00+00:00",
+        "body": "carrier | 2026-07-04 | Delivery Scan zone-6105",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-04T02:00:00+00:00",
+        "body": "carrier | 2026-07-04 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-06T02:00:00+00:00",
+        "body": "customer | 2026-07-06 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-06T02:00:00+00:00",
+        "body": "merchant | 2026-07-06 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "8fd3343174e10ff5",
+    "cutoff": "2026-08-10T18:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-03T18:00:00+00:00",
+        "body": "orders | 2026-08-03 | zone-4576 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-03T18:00:00+00:00",
+        "body": "ledger | 2026-08-03 | payment | Settled Capture INR 76720.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-03T18:00:00+00:00",
+        "body": "issuer | 2026-08-03 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-05T18:00:00+00:00",
+        "body": "ledger | 2026-08-05 | Settled Refund refund-payment INR 38360.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-07T18:00:00+00:00",
+        "body": "carrier | 2026-08-07 | Delivery Scan zone-4576",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-07T18:00:00+00:00",
+        "body": "carrier | 2026-08-07 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-09T18:00:00+00:00",
+        "body": "customer | 2026-08-09 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-09T18:00:00+00:00",
+        "body": "merchant | 2026-08-09 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "931021257efd4b7c",
+    "cutoff": "2026-07-30T07:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-23T07:00:00+00:00",
+        "body": "orders | 2026-07-23 | zone-4145 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-23T07:00:00+00:00",
+        "body": "ledger | 2026-07-23 | Settled Capture payment INR 6480.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-23T07:00:00+00:00",
+        "body": "issuer | 2026-07-23 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-25T07:00:00+00:00",
+        "body": "ledger | 2026-07-25 | Settled Refund refund-payment INR 3240.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-27T07:00:00+00:00",
+        "body": "carrier | 2026-07-27 | zone-4145 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-27T07:00:00+00:00",
+        "body": "carrier | 2026-07-27 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-29T07:00:00+00:00",
+        "body": "customer | 2026-07-29 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-29T07:00:00+00:00",
+        "body": "merchant | 2026-07-29 | Our records show delivery.",
+        "version": 1
+      },
+      {
+        "ref": "L",
+        "source": "approved_aggregate",
+        "recorded": "2026-07-29T07:00:00+00:00",
+        "body": "Approved aggregate | invoice appears on another account",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "95018021562e1de4",
+    "cutoff": "2026-08-12T21:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-05T21:00:00+00:00",
+        "body": "orders | 2026-08-05 | zone-8836 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-05T21:00:00+00:00",
+        "body": "ledger | 2026-08-05 | payment | Settled Capture INR 7456.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-05T21:00:00+00:00",
+        "body": "issuer | 2026-08-05 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-09T21:00:00+00:00",
+        "body": "carrier | 2026-08-09 | zone-8836 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-09T21:00:00+00:00",
+        "body": "carrier | 2026-08-09 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-11T21:00:00+00:00",
+        "body": "customer | 2026-08-11 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-11T21:00:00+00:00",
+        "body": "merchant | 2026-08-11 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "953b484855781f3f",
+    "cutoff": "2026-08-10T07:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-03T07:00:00+00:00",
+        "body": "orders | 2026-08-03 | Order zone-2318",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-03T07:00:00+00:00",
+        "body": "ledger | 2026-08-03 | payment | Settled Capture INR 4772.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-03T07:00:00+00:00",
+        "body": "issuer | 2026-08-03 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-05T07:00:00+00:00",
+        "body": "ledger | 2026-08-05 | Settled Refund refund-payment INR 2386.00",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-09T07:00:00+00:00",
+        "body": "customer | 2026-08-09 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-09T07:00:00+00:00",
+        "body": "merchant | 2026-08-09 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "957d964730327770",
+    "cutoff": "2026-07-11T17:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-04T17:00:00+00:00",
+        "body": "orders | 2026-07-04 | Order zone-9134",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-04T17:00:00+00:00",
+        "body": "ledger | 2026-07-04 | Settled Capture payment INR 30777.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-04T17:00:00+00:00",
+        "body": "issuer | 2026-07-04 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-08T17:00:00+00:00",
+        "body": "carrier | 2026-07-08 | zone-5087 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-10T17:00:00+00:00",
+        "body": "customer | 2026-07-10 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-10T17:00:00+00:00",
+        "body": "merchant | 2026-07-10 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "98d248869972d58f",
+    "cutoff": "2026-07-22T18:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-15T18:00:00+00:00",
+        "body": "orders | 2026-07-15 | zone-6932 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-15T18:00:00+00:00",
+        "body": "ledger | 2026-07-15 | payment | Settled Capture INR 87415.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-15T18:00:00+00:00",
+        "body": "issuer | 2026-07-15 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-17T18:00:00+00:00",
+        "body": "ledger | 2026-07-17 | refund-payment | Settled Refund INR 21853.75",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-19T18:00:00+00:00",
+        "body": "carrier | 2026-07-19 | Delivery Scan zone-6932",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-19T18:00:00+00:00",
+        "body": "carrier | 2026-07-19 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-21T18:00:00+00:00",
+        "body": "customer | 2026-07-21 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-21T18:00:00+00:00",
+        "body": "merchant | 2026-07-21 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "9a2bac70a4596b7a",
+    "cutoff": "2026-08-15T14:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-08T14:00:00+00:00",
+        "body": "orders | 2026-08-08 | Order zone-6568",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-08T14:00:00+00:00",
+        "body": "ledger | 2026-08-08 | Settled Capture payment INR 63211.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-08T14:00:00+00:00",
+        "body": "issuer | 2026-08-08 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-10T14:00:00+00:00",
+        "body": "ledger | 2026-08-10 | refund-payment | Settled Refund INR 31605.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-12T14:00:00+00:00",
+        "body": "carrier | 2026-08-12 | Delivery Scan zone-6568",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-14T14:00:00+00:00",
+        "body": "customer | 2026-08-14 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-14T14:00:00+00:00",
+        "body": "merchant | 2026-08-14 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "9acb78289be576fe",
+    "cutoff": "2026-07-20T06:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-13T06:00:00+00:00",
+        "body": "orders | 2026-07-13 | Order zone-189",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-13T06:00:00+00:00",
+        "body": "ledger | 2026-07-13 | payment | Settled Capture INR 9969.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-13T06:00:00+00:00",
+        "body": "issuer | 2026-07-13 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-15T06:00:00+00:00",
+        "body": "ledger | 2026-07-15 | Settled Refund refund-payment INR 2492.25",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-19T06:00:00+00:00",
+        "body": "customer | 2026-07-19 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-19T06:00:00+00:00",
+        "body": "merchant | 2026-07-19 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "9ad6e5bf6eb34473",
+    "cutoff": "2026-07-09T13:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-02T13:00:00+00:00",
+        "body": "orders | 2026-07-02 | zone-77 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-02T13:00:00+00:00",
+        "body": "ledger | 2026-07-02 | payment | Settled Capture INR 42994.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-02T13:00:00+00:00",
+        "body": "issuer | 2026-07-02 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-04T13:00:00+00:00",
+        "body": "ledger | 2026-07-04 | Settled Refund refund-payment INR 10748.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-06T13:00:00+00:00",
+        "body": "carrier | 2026-07-06 | zone-5109 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-08T13:00:00+00:00",
+        "body": "customer | 2026-07-08 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-08T13:00:00+00:00",
+        "body": "merchant | 2026-07-08 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "a3531cd16a24f96e",
+    "cutoff": "2026-08-15T17:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-08T17:00:00+00:00",
+        "body": "orders | 2026-08-08 | zone-6591 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-08T17:00:00+00:00",
+        "body": "ledger | 2026-08-08 | payment | Settled Capture INR 76919.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-08T17:00:00+00:00",
+        "body": "issuer | 2026-08-08 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-12T17:00:00+00:00",
+        "body": "carrier | 2026-08-12 | Delivery Scan zone-6591",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-12T17:00:00+00:00",
+        "body": "carrier | 2026-08-12 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-14T17:00:00+00:00",
+        "body": "customer | 2026-08-14 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-14T17:00:00+00:00",
+        "body": "merchant | 2026-08-14 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "a5e6e4915965916c",
+    "cutoff": "2026-07-28T07:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-21T07:00:00+00:00",
+        "body": "orders | 2026-07-21 | Order zone-5319",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-21T07:00:00+00:00",
+        "body": "ledger | 2026-07-21 | payment | Settled Capture INR 66664.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-21T07:00:00+00:00",
+        "body": "issuer | 2026-07-21 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-23T07:00:00+00:00",
+        "body": "ledger | 2026-07-23 | refund-payment | Settled Refund INR 16666.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-25T07:00:00+00:00",
+        "body": "carrier | 2026-07-25 | zone-5319 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-25T07:00:00+00:00",
+        "body": "carrier | 2026-07-25 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-27T07:00:00+00:00",
+        "body": "customer | 2026-07-27 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-27T07:00:00+00:00",
+        "body": "merchant | 2026-07-27 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "aa1c9b49c115e40d",
+    "cutoff": "2026-07-13T03:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-06T03:00:00+00:00",
+        "body": "orders | 2026-07-06 | zone-2002 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-06T03:00:00+00:00",
+        "body": "ledger | 2026-07-06 | payment | Settled Capture INR 40763.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-06T03:00:00+00:00",
+        "body": "issuer | 2026-07-06 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-10T03:00:00+00:00",
+        "body": "carrier | 2026-07-10 | zone-2002 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-10T03:00:00+00:00",
+        "body": "carrier | 2026-07-10 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-12T03:00:00+00:00",
+        "body": "customer | 2026-07-12 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-12T03:00:00+00:00",
+        "body": "merchant | 2026-07-12 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "aa9c82db48f3e3ae",
+    "cutoff": "2026-07-11T21:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-04T21:00:00+00:00",
+        "body": "orders | 2026-07-04 | Order zone-937",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-04T21:00:00+00:00",
+        "body": "ledger | 2026-07-04 | Settled Capture payment INR 82738.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-04T21:00:00+00:00",
+        "body": "issuer | 2026-07-04 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-10T21:00:00+00:00",
+        "body": "customer | 2026-07-10 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-10T21:00:00+00:00",
+        "body": "merchant | 2026-07-10 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "ab8ff1c93804634e",
+    "cutoff": "2026-08-12T13:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-05T13:00:00+00:00",
+        "body": "orders | 2026-08-05 | Order zone-7895",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-05T13:00:00+00:00",
+        "body": "ledger | 2026-08-05 | payment | Settled Capture INR 89157.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-05T13:00:00+00:00",
+        "body": "issuer | 2026-08-05 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-07T13:00:00+00:00",
+        "body": "ledger | 2026-08-07 | refund-payment | Settled Refund INR 22289.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-09T13:00:00+00:00",
+        "body": "carrier | 2026-08-09 | zone-7895 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-09T13:00:00+00:00",
+        "body": "carrier | 2026-08-09 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-11T13:00:00+00:00",
+        "body": "customer | 2026-08-11 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-11T13:00:00+00:00",
+        "body": "merchant | 2026-08-11 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "acf50e65f3e13b8c",
+    "cutoff": "2026-07-09T18:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-02T18:00:00+00:00",
+        "body": "orders | 2026-07-02 | zone-8798 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-02T18:00:00+00:00",
+        "body": "ledger | 2026-07-02 | payment | Settled Capture INR 79098.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-02T18:00:00+00:00",
+        "body": "issuer | 2026-07-02 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-04T18:00:00+00:00",
+        "body": "ledger | 2026-07-04 | refund-payment | Settled Refund INR 19774.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-06T18:00:00+00:00",
+        "body": "carrier | 2026-07-06 | Delivery Scan zone-8798",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-06T18:00:00+00:00",
+        "body": "carrier | 2026-07-06 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-08T18:00:00+00:00",
+        "body": "customer | 2026-07-08 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-08T18:00:00+00:00",
+        "body": "merchant | 2026-07-08 | Our records show delivery.",
+        "version": 1
+      },
+      {
+        "ref": "L",
+        "source": "approved_aggregate",
+        "recorded": "2026-07-08T18:00:00+00:00",
+        "body": "Approved aggregate | invoice appears on another account",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "b4074bec9f7ea862",
+    "cutoff": "2026-07-27T17:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-20T17:00:00+00:00",
+        "body": "orders | 2026-07-20 | Order zone-9794",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-20T17:00:00+00:00",
+        "body": "ledger | 2026-07-20 | payment | Settled Capture INR 66537.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-20T17:00:00+00:00",
+        "body": "issuer | 2026-07-20 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-22T17:00:00+00:00",
+        "body": "ledger | 2026-07-22 | refund-payment | Settled Refund INR 16634.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-24T17:00:00+00:00",
+        "body": "carrier | 2026-07-24 | zone-9794 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-26T17:00:00+00:00",
+        "body": "customer | 2026-07-26 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-26T17:00:00+00:00",
+        "body": "merchant | 2026-07-26 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "b62aaf06d06031d4",
+    "cutoff": "2026-08-06T11:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-30T11:00:00+00:00",
+        "body": "orders | 2026-07-30 | Order zone-6824",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-30T11:00:00+00:00",
+        "body": "ledger | 2026-07-30 | payment | Settled Capture INR 3159.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-30T11:00:00+00:00",
+        "body": "issuer | 2026-07-30 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-01T11:00:00+00:00",
+        "body": "ledger | 2026-08-01 | Settled Refund refund-payment INR 789.75",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-03T11:00:00+00:00",
+        "body": "carrier | 2026-08-03 | zone-6824 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-03T11:00:00+00:00",
+        "body": "carrier | 2026-08-03 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-05T11:00:00+00:00",
+        "body": "customer | 2026-08-05 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-05T11:00:00+00:00",
+        "body": "merchant | 2026-08-05 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "ba82a6120a775ba6",
+    "cutoff": "2026-07-10T13:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-03T13:00:00+00:00",
+        "body": "orders | 2026-07-03 | zone-6247 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-03T13:00:00+00:00",
+        "body": "ledger | 2026-07-03 | payment | Settled Capture INR 38704.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-03T13:00:00+00:00",
+        "body": "issuer | 2026-07-03 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-05T13:00:00+00:00",
+        "body": "ledger | 2026-07-05 | refund-payment | Settled Refund INR 19352.00",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-09T13:00:00+00:00",
+        "body": "customer | 2026-07-09 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-09T13:00:00+00:00",
+        "body": "merchant | 2026-07-09 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "bb965a8afb57fed5",
+    "cutoff": "2026-08-07T10:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-31T10:00:00+00:00",
+        "body": "orders | 2026-07-31 | Order zone-4924",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-31T10:00:00+00:00",
+        "body": "ledger | 2026-07-31 | Settled Capture payment INR 30935.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-31T10:00:00+00:00",
+        "body": "issuer | 2026-07-31 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-02T10:00:00+00:00",
+        "body": "ledger | 2026-08-02 | refund-payment | Settled Refund INR 7733.75",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-04T10:00:00+00:00",
+        "body": "carrier | 2026-08-04 | zone-4924 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-06T10:00:00+00:00",
+        "body": "customer | 2026-08-06 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-06T10:00:00+00:00",
+        "body": "merchant | 2026-08-06 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "bdc25ad89b1fa91c",
+    "cutoff": "2026-08-04T12:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-28T12:00:00+00:00",
+        "body": "orders | 2026-07-28 | zone-5897 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-28T12:00:00+00:00",
+        "body": "ledger | 2026-07-28 | payment | Settled Capture INR 17425.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-28T12:00:00+00:00",
+        "body": "issuer | 2026-07-28 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-30T12:00:00+00:00",
+        "body": "ledger | 2026-07-30 | refund-payment | Settled Refund INR 8712.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-01T12:00:00+00:00",
+        "body": "carrier | 2026-08-01 | Delivery Scan zone-5897",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-03T12:00:00+00:00",
+        "body": "customer | 2026-08-03 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-03T12:00:00+00:00",
+        "body": "merchant | 2026-08-03 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "bf0db080910d2329",
+    "cutoff": "2026-08-13T23:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-06T23:00:00+00:00",
+        "body": "orders | 2026-08-06 | zone-8987 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-06T23:00:00+00:00",
+        "body": "ledger | 2026-08-06 | payment | Settled Capture INR 59180.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-06T23:00:00+00:00",
+        "body": "issuer | 2026-08-06 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-08T23:00:00+00:00",
+        "body": "ledger | 2026-08-08 | Settled Refund refund-payment INR 14795.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-10T23:00:00+00:00",
+        "body": "carrier | 2026-08-10 | zone-8987 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-10T23:00:00+00:00",
+        "body": "carrier | 2026-08-10 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-12T23:00:00+00:00",
+        "body": "customer | 2026-08-12 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-12T23:00:00+00:00",
+        "body": "merchant | 2026-08-12 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "bfcafac2a15e36ee",
+    "cutoff": "2026-08-14T10:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-07T10:00:00+00:00",
+        "body": "orders | 2026-08-07 | Order zone-7487",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-07T10:00:00+00:00",
+        "body": "ledger | 2026-08-07 | Settled Capture payment INR 42338.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-07T10:00:00+00:00",
+        "body": "issuer | 2026-08-07 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-11T10:00:00+00:00",
+        "body": "carrier | 2026-08-11 | Delivery Scan zone-7487",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-08-11T10:00:00+00:00",
+        "body": "carrier | 2026-08-11 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-13T10:00:00+00:00",
+        "body": "customer | 2026-08-13 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-13T10:00:00+00:00",
+        "body": "merchant | 2026-08-13 | Our records show delivery.",
+        "version": 1
+      },
+      {
+        "ref": "L",
+        "source": "approved_aggregate",
+        "recorded": "2026-08-13T10:00:00+00:00",
+        "body": "Approved aggregate | invoice appears on another account",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "c169fe80670cf640",
+    "cutoff": "2026-07-27T06:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-20T06:00:00+00:00",
+        "body": "orders | 2026-07-20 | zone-1579 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-20T06:00:00+00:00",
+        "body": "ledger | 2026-07-20 | Settled Capture payment INR 43974.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-20T06:00:00+00:00",
+        "body": "issuer | 2026-07-20 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-22T06:00:00+00:00",
+        "body": "ledger | 2026-07-22 | refund-payment | Settled Refund INR 21987.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-24T06:00:00+00:00",
+        "body": "carrier | 2026-07-24 | zone-1579 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-26T06:00:00+00:00",
+        "body": "customer | 2026-07-26 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-26T06:00:00+00:00",
+        "body": "merchant | 2026-07-26 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "c27c3e43cfd3b93c",
+    "cutoff": "2026-07-13T01:00:00+00:00",
+    "ledger_complete": false,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-06T01:00:00+00:00",
+        "body": "orders | 2026-07-06 | zone-1779 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-06T01:00:00+00:00",
+        "body": "ledger | 2026-07-06 | Settled Capture payment INR 3935.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-06T01:00:00+00:00",
+        "body": "issuer | 2026-07-06 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-10T01:00:00+00:00",
+        "body": "carrier | 2026-07-10 | zone-1779 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-10T01:00:00+00:00",
+        "body": "carrier | 2026-07-10 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-12T01:00:00+00:00",
+        "body": "customer | 2026-07-12 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-12T01:00:00+00:00",
+        "body": "merchant | 2026-07-12 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "c6537521145ae737",
+    "cutoff": "2026-07-27T17:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-20T17:00:00+00:00",
+        "body": "orders | 2026-07-20 | zone-4759 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-20T17:00:00+00:00",
+        "body": "ledger | 2026-07-20 | Settled Capture payment INR 51328.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-20T17:00:00+00:00",
+        "body": "issuer | 2026-07-20 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-22T17:00:00+00:00",
+        "body": "ledger | 2026-07-22 | refund-payment | Settled Refund INR 12832.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-24T17:00:00+00:00",
+        "body": "carrier | 2026-07-24 | Delivery Scan zone-2672",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-26T17:00:00+00:00",
+        "body": "customer | 2026-07-26 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-26T17:00:00+00:00",
+        "body": "merchant | 2026-07-26 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "c68dabe9116fad20",
+    "cutoff": "2026-07-27T08:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-20T08:00:00+00:00",
+        "body": "orders | 2026-07-20 | zone-3318 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-20T08:00:00+00:00",
+        "body": "ledger | 2026-07-20 | Settled Capture payment INR 31377.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-20T08:00:00+00:00",
+        "body": "issuer | 2026-07-20 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-22T08:00:00+00:00",
+        "body": "ledger | 2026-07-22 | Settled Refund refund-payment INR 7844.25",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-07-23T08:00:00+00:00",
+        "body": "ledger | 2026-07-22 | Settled Refund refund-payment INR 7844.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-24T08:00:00+00:00",
+        "body": "carrier | 2026-07-24 | zone-3318 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-24T08:00:00+00:00",
+        "body": "carrier | 2026-07-24 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-26T08:00:00+00:00",
+        "body": "customer | 2026-07-26 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-26T08:00:00+00:00",
+        "body": "merchant | 2026-07-26 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "cc2f7257576897a0",
+    "cutoff": "2026-07-24T01:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-17T01:00:00+00:00",
+        "body": "orders | 2026-07-17 | Order zone-6456",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-17T01:00:00+00:00",
+        "body": "ledger | 2026-07-17 | payment | Settled Capture INR 64253.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-17T01:00:00+00:00",
+        "body": "issuer | 2026-07-17 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-19T01:00:00+00:00",
+        "body": "ledger | 2026-07-19 | refund-payment | Settled Refund INR 16063.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-21T01:00:00+00:00",
+        "body": "carrier | 2026-07-21 | zone-6456 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-21T01:00:00+00:00",
+        "body": "carrier | 2026-07-21 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-23T01:00:00+00:00",
+        "body": "customer | 2026-07-23 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-23T01:00:00+00:00",
+        "body": "merchant | 2026-07-23 | Our records show delivery.",
+        "version": 1
+      },
+      {
+        "ref": "L",
+        "source": "approved_aggregate",
+        "recorded": "2026-07-23T01:00:00+00:00",
+        "body": "Approved aggregate | invoice appears on another account",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "ce04e5c61575c028",
+    "cutoff": "2026-08-07T19:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-31T19:00:00+00:00",
+        "body": "orders | 2026-07-31 | Order zone-2246",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-31T19:00:00+00:00",
+        "body": "ledger | 2026-07-31 | Settled Capture payment INR 87913.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-31T19:00:00+00:00",
+        "body": "issuer | 2026-07-31 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-02T19:00:00+00:00",
+        "body": "ledger | 2026-08-02 | refund-payment | Settled Refund INR 21978.25",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-04T19:00:00+00:00",
+        "body": "carrier | 2026-08-04 | zone-2246 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-06T19:00:00+00:00",
+        "body": "customer | 2026-08-06 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-06T19:00:00+00:00",
+        "body": "merchant | 2026-08-06 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "d08dd07e35c1f544",
+    "cutoff": "2026-08-04T23:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-28T23:00:00+00:00",
+        "body": "orders | 2026-07-28 | zone-4296 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-28T23:00:00+00:00",
+        "body": "ledger | 2026-07-28 | Settled Capture payment INR 44440.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-28T23:00:00+00:00",
+        "body": "issuer | 2026-07-28 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-30T23:00:00+00:00",
+        "body": "ledger | 2026-07-30 | refund-payment | Settled Refund INR 11110.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-01T23:00:00+00:00",
+        "body": "carrier | 2026-08-01 | Delivery Scan zone-4296",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-03T23:00:00+00:00",
+        "body": "customer | 2026-08-03 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-03T23:00:00+00:00",
+        "body": "merchant | 2026-08-03 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "d1b0cac88bd6c2e9",
+    "cutoff": "2026-08-13T10:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-06T10:00:00+00:00",
+        "body": "orders | 2026-08-06 | Order zone-7853",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-06T10:00:00+00:00",
+        "body": "ledger | 2026-08-06 | payment | Settled Capture INR 23530.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-06T10:00:00+00:00",
+        "body": "issuer | 2026-08-06 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-10T10:00:00+00:00",
+        "body": "carrier | 2026-08-10 | zone-2193 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-12T10:00:00+00:00",
+        "body": "customer | 2026-08-12 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-12T10:00:00+00:00",
+        "body": "merchant | 2026-08-12 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "d23c34161085f3cf",
+    "cutoff": "2026-07-21T15:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-14T15:00:00+00:00",
+        "body": "orders | 2026-07-14 | zone-97 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-14T15:00:00+00:00",
+        "body": "ledger | 2026-07-14 | payment | Settled Capture INR 85534.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-14T15:00:00+00:00",
+        "body": "issuer | 2026-07-14 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-20T15:00:00+00:00",
+        "body": "customer | 2026-07-20 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-20T15:00:00+00:00",
+        "body": "merchant | 2026-07-20 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "d4de997d7561cf63",
+    "cutoff": "2026-07-28T23:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-21T23:00:00+00:00",
+        "body": "orders | 2026-07-21 | Order zone-880",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-21T23:00:00+00:00",
+        "body": "ledger | 2026-07-21 | Settled Capture payment INR 18479.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-21T23:00:00+00:00",
+        "body": "issuer | 2026-07-21 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-23T23:00:00+00:00",
+        "body": "ledger | 2026-07-23 | Settled Refund refund-payment INR 9239.50",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-27T23:00:00+00:00",
+        "body": "customer | 2026-07-27 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-27T23:00:00+00:00",
+        "body": "merchant | 2026-07-27 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "d591122dabdb05c9",
+    "cutoff": "2026-07-15T03:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-08T03:00:00+00:00",
+        "body": "orders | 2026-07-08 | Order zone-1200",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-08T03:00:00+00:00",
+        "body": "ledger | 2026-07-08 | payment | Settled Capture INR 39661.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-08T03:00:00+00:00",
+        "body": "issuer | 2026-07-08 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-10T03:00:00+00:00",
+        "body": "ledger | 2026-07-10 | Settled Refund refund-payment INR 9915.25",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-14T03:00:00+00:00",
+        "body": "customer | 2026-07-14 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-14T03:00:00+00:00",
+        "body": "merchant | 2026-07-14 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "d6c6cd6c3b14b5d4",
+    "cutoff": "2026-08-07T03:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-31T03:00:00+00:00",
+        "body": "orders | 2026-07-31 | zone-449 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-31T03:00:00+00:00",
+        "body": "ledger | 2026-07-31 | Settled Capture payment INR 89665.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-31T03:00:00+00:00",
+        "body": "issuer | 2026-07-31 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-02T03:00:00+00:00",
+        "body": "ledger | 2026-08-02 | refund-payment | Settled Refund INR 44832.50",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-06T03:00:00+00:00",
+        "body": "customer | 2026-08-06 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-06T03:00:00+00:00",
+        "body": "merchant | 2026-08-06 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "d945b44832fcb9c6",
+    "cutoff": "2026-08-12T23:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-05T23:00:00+00:00",
+        "body": "orders | 2026-08-05 | zone-8279 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-05T23:00:00+00:00",
+        "body": "ledger | 2026-08-05 | payment | Settled Capture INR 25013.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-05T23:00:00+00:00",
+        "body": "issuer | 2026-08-05 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-11T23:00:00+00:00",
+        "body": "customer | 2026-08-11 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-11T23:00:00+00:00",
+        "body": "merchant | 2026-08-11 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "d9ae1384014ffe69",
+    "cutoff": "2026-07-15T13:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-08T13:00:00+00:00",
+        "body": "orders | 2026-07-08 | zone-3902 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-08T13:00:00+00:00",
+        "body": "ledger | 2026-07-08 | payment | Settled Capture INR 55778.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-08T13:00:00+00:00",
+        "body": "issuer | 2026-07-08 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-10T13:00:00+00:00",
+        "body": "ledger | 2026-07-10 | Settled Refund refund-payment INR 27889.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-12T13:00:00+00:00",
+        "body": "carrier | 2026-07-12 | zone-3902 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-14T13:00:00+00:00",
+        "body": "customer | 2026-07-14 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-14T13:00:00+00:00",
+        "body": "merchant | 2026-07-14 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "de4fc052b816aa66",
+    "cutoff": "2026-07-25T13:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-18T13:00:00+00:00",
+        "body": "orders | 2026-07-18 | Order zone-6553",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-18T13:00:00+00:00",
+        "body": "ledger | 2026-07-18 | payment | Settled Capture INR 25438.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-18T13:00:00+00:00",
+        "body": "issuer | 2026-07-18 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-20T13:00:00+00:00",
+        "body": "ledger | 2026-07-20 | refund-payment | Settled Refund INR 12719.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-22T13:00:00+00:00",
+        "body": "carrier | 2026-07-22 | zone-6553 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-22T13:00:00+00:00",
+        "body": "carrier | 2026-07-22 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-24T13:00:00+00:00",
+        "body": "customer | 2026-07-24 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-24T13:00:00+00:00",
+        "body": "merchant | 2026-07-24 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "e0468365e5f5000e",
+    "cutoff": "2026-08-01T08:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-25T08:00:00+00:00",
+        "body": "orders | 2026-07-25 | zone-6961 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-25T08:00:00+00:00",
+        "body": "ledger | 2026-07-25 | payment | Settled Capture INR 1898.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-25T08:00:00+00:00",
+        "body": "issuer | 2026-07-25 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-27T08:00:00+00:00",
+        "body": "ledger | 2026-07-27 | Settled Refund refund-payment INR 474.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-29T08:00:00+00:00",
+        "body": "carrier | 2026-07-29 | zone-860 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-31T08:00:00+00:00",
+        "body": "customer | 2026-07-31 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-31T08:00:00+00:00",
+        "body": "merchant | 2026-07-31 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "e194de1ca209e19f",
+    "cutoff": "2026-07-30T17:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-23T17:00:00+00:00",
+        "body": "orders | 2026-07-23 | zone-3436 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-23T17:00:00+00:00",
+        "body": "ledger | 2026-07-23 | payment | Settled Capture INR 47766.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-23T17:00:00+00:00",
+        "body": "issuer | 2026-07-23 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-25T17:00:00+00:00",
+        "body": "ledger | 2026-07-25 | Settled Refund refund-payment INR 11941.50",
+        "version": 1
+      },
+      {
+        "ref": "R2",
+        "source": "ledger",
+        "recorded": "2026-07-26T17:00:00+00:00",
+        "body": "ledger | 2026-07-25 | refund-payment | Settled Refund INR 11941.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-27T17:00:00+00:00",
+        "body": "carrier | 2026-07-27 | zone-3436 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-27T17:00:00+00:00",
+        "body": "carrier | 2026-07-27 | verified | Verified Receipt",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-29T17:00:00+00:00",
+        "body": "customer | 2026-07-29 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-29T17:00:00+00:00",
+        "body": "merchant | 2026-07-29 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "e2a107fe181cda14",
+    "cutoff": "2026-08-02T07:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-26T07:00:00+00:00",
+        "body": "orders | 2026-07-26 | zone-7421 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-26T07:00:00+00:00",
+        "body": "ledger | 2026-07-26 | payment | Settled Capture INR 54006.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-26T07:00:00+00:00",
+        "body": "issuer | 2026-07-26 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-30T07:00:00+00:00",
+        "body": "carrier | 2026-07-30 | zone-7421 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-01T07:00:00+00:00",
+        "body": "customer | 2026-08-01 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-01T07:00:00+00:00",
+        "body": "merchant | 2026-08-01 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "eade2393d95a2931",
+    "cutoff": "2026-08-14T20:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-08-07T20:00:00+00:00",
+        "body": "orders | 2026-08-07 | zone-2381 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-08-07T20:00:00+00:00",
+        "body": "ledger | 2026-08-07 | Settled Capture payment INR 67952.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-08-07T20:00:00+00:00",
+        "body": "issuer | 2026-08-07 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-08-09T20:00:00+00:00",
+        "body": "ledger | 2026-08-09 | refund-payment | Settled Refund INR 16988.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-11T20:00:00+00:00",
+        "body": "carrier | 2026-08-11 | Delivery Scan zone-3302",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-13T20:00:00+00:00",
+        "body": "customer | 2026-08-13 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-13T20:00:00+00:00",
+        "body": "merchant | 2026-08-13 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "ec08fe30db31d5a8",
+    "cutoff": "2026-07-22T22:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-15T22:00:00+00:00",
+        "body": "orders | 2026-07-15 | zone-3356 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-15T22:00:00+00:00",
+        "body": "ledger | 2026-07-15 | Settled Capture payment INR 19462.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-15T22:00:00+00:00",
+        "body": "issuer | 2026-07-15 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-21T22:00:00+00:00",
+        "body": "customer | 2026-07-21 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-21T22:00:00+00:00",
+        "body": "merchant | 2026-07-21 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "ef22e9689955afcf",
+    "cutoff": "2026-07-24T11:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-17T11:00:00+00:00",
+        "body": "orders | 2026-07-17 | zone-7296 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-17T11:00:00+00:00",
+        "body": "ledger | 2026-07-17 | Settled Capture payment INR 46167.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-17T11:00:00+00:00",
+        "body": "issuer | 2026-07-17 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-19T11:00:00+00:00",
+        "body": "ledger | 2026-07-19 | refund-payment | Settled Refund INR 11541.75",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-21T11:00:00+00:00",
+        "body": "carrier | 2026-07-21 | zone-1989 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-23T11:00:00+00:00",
+        "body": "customer | 2026-07-23 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-23T11:00:00+00:00",
+        "body": "merchant | 2026-07-23 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "f0a87965c8796108",
+    "cutoff": "2026-07-24T12:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-17T12:00:00+00:00",
+        "body": "orders | 2026-07-17 | Order zone-254",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-17T12:00:00+00:00",
+        "body": "ledger | 2026-07-17 | payment | Settled Capture INR 34480.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-17T12:00:00+00:00",
+        "body": "issuer | 2026-07-17 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-19T12:00:00+00:00",
+        "body": "ledger | 2026-07-19 | refund-payment | Settled Refund INR 17240.00",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-21T12:00:00+00:00",
+        "body": "carrier | 2026-07-21 | Delivery Scan zone-254",
+        "version": 1
+      },
+      {
+        "ref": "V",
+        "source": "carrier",
+        "recorded": "2026-07-21T12:00:00+00:00",
+        "body": "carrier | 2026-07-21 | Verified Receipt verified",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-23T12:00:00+00:00",
+        "body": "customer | 2026-07-23 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-23T12:00:00+00:00",
+        "body": "merchant | 2026-07-23 | Our records show delivery.",
+        "version": 1
+      },
+      {
+        "ref": "L",
+        "source": "approved_aggregate",
+        "recorded": "2026-07-23T12:00:00+00:00",
+        "body": "Approved aggregate | invoice appears on another account",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "f2da3f81d47227ce",
+    "cutoff": "2026-07-22T08:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-15T08:00:00+00:00",
+        "body": "orders | 2026-07-15 | zone-5567 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-15T08:00:00+00:00",
+        "body": "ledger | 2026-07-15 | payment | Settled Capture INR 65520.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-15T08:00:00+00:00",
+        "body": "issuer | 2026-07-15 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-17T08:00:00+00:00",
+        "body": "ledger | 2026-07-17 | refund-payment | Settled Refund INR 16380.00",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-21T08:00:00+00:00",
+        "body": "customer | 2026-07-21 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-21T08:00:00+00:00",
+        "body": "merchant | 2026-07-21 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "f9e322c28e9d0338",
+    "cutoff": "2026-08-06T15:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-30T15:00:00+00:00",
+        "body": "orders | 2026-07-30 | zone-3514 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-30T15:00:00+00:00",
+        "body": "ledger | 2026-07-30 | Settled Capture payment INR 73061.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-30T15:00:00+00:00",
+        "body": "issuer | 2026-07-30 | Invoice document",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-08-03T15:00:00+00:00",
+        "body": "carrier | 2026-08-03 | Delivery Scan zone-3514",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-08-05T15:00:00+00:00",
+        "body": "customer | 2026-08-05 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-08-05T15:00:00+00:00",
+        "body": "merchant | 2026-08-05 | The item has not shipped.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "f9ebd852622c4040",
+    "cutoff": "2026-07-11T01:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-04T01:00:00+00:00",
+        "body": "orders | 2026-07-04 | zone-9577 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-04T01:00:00+00:00",
+        "body": "ledger | 2026-07-04 | payment | Settled Capture INR 21750.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-04T01:00:00+00:00",
+        "body": "issuer | 2026-07-04 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "R",
+        "source": "ledger",
+        "recorded": "2026-07-06T01:00:00+00:00",
+        "body": "ledger | 2026-07-06 | refund-payment | Settled Refund INR 5437.50",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-08T01:00:00+00:00",
+        "body": "carrier | 2026-07-08 | Delivery Scan zone-9577",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-10T01:00:00+00:00",
+        "body": "customer | 2026-07-10 | I have not received this order.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-10T01:00:00+00:00",
+        "body": "merchant | 2026-07-10 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "case": "ff923d4618d84ae6",
+    "cutoff": "2026-07-08T07:00:00+00:00",
+    "ledger_complete": true,
+    "evidence": [
+      {
+        "ref": "O",
+        "source": "orders",
+        "recorded": "2026-07-01T07:00:00+00:00",
+        "body": "orders | 2026-07-01 | zone-1535 | Order",
+        "version": 1
+      },
+      {
+        "ref": "P",
+        "source": "ledger",
+        "recorded": "2026-07-01T07:00:00+00:00",
+        "body": "ledger | 2026-07-01 | Settled Capture payment INR 30384.00",
+        "version": 1
+      },
+      {
+        "ref": "I",
+        "source": "issuer",
+        "recorded": "2026-07-01T07:00:00+00:00",
+        "body": "issuer | 2026-07-01 | document | Invoice",
+        "version": 1
+      },
+      {
+        "ref": "S",
+        "source": "carrier",
+        "recorded": "2026-07-05T07:00:00+00:00",
+        "body": "carrier | 2026-07-05 | zone-5314 | Delivery Scan",
+        "version": 1
+      },
+      {
+        "ref": "C",
+        "source": "customer",
+        "recorded": "2026-07-07T07:00:00+00:00",
+        "body": "customer | 2026-07-07 | My parcel never arrived.",
+        "version": 1
+      },
+      {
+        "ref": "M",
+        "source": "merchant",
+        "recorded": "2026-07-07T07:00:00+00:00",
+        "body": "merchant | 2026-07-07 | Our records show delivery.",
+        "version": 1
+      }
+    ]
+  }
+]

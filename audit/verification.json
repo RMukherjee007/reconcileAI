@@ -1,0 +1,116 @@
+{
+  "timestamp": "2026-12-23T03:43:17.751461+00:00",
+  "tests_run": 417,
+  "catalogue_checks": 300,
+  "research_checks": 20,
+  "functional_checks": 280,
+  "study": {
+    "id": "20261223T034213447736Z",
+    "human_review": "pending",
+    "release": false,
+    "comparison": "R",
+    "path": "reports/research/latest.json"
+  },
+  "runtime_digest": "e1150171e289dd7b4b374821ed7d915f711066796e7116fee2d97a86fcf0cf6f",
+  "research_release": false,
+  "regressions": [
+    "tests.test_phase8.Hardening.test_account_scope",
+    "tests.test_phase8.Hardening.test_citation_mutations",
+    "tests.test_phase8.Hardening.test_clause_and_delivery",
+    "tests.test_phase8.Hardening.test_corrupt_projection",
+    "tests.test_phase8.Hardening.test_exposure",
+    "tests.test_phase8.Hardening.test_positive_grant",
+    "tests.test_phase8.Hardening.test_quarantine_isolation",
+    "tests.test_phase8.Hardening.test_repair_legacy_tombstone",
+    "tests.test_phase8.Hardening.test_replay",
+    "tests.test_phase8.Hardening.test_reuse_and_restart",
+    "tests.test_phase8.Hardening.test_second_reviewer",
+    "tests.test_phase8.Hardening.test_signed_positive_control",
+    "tests.test_phase8.Hardening.test_template_controls",
+    "tests.test_phase8.Hardening.test_tied_void",
+    "tests.test_phase8.Hardening.test_view_parity",
+    "tests.test_phase8.Hardening.test_void_timing",
+    "tests.test_phase8.Hardening.test_watermark"
+  ],
+  "browser": {
+    "passed": true,
+    "offlineReviewForm": true,
+    "chrome": "159.0.8154.113",
+    "cases": [
+      "MIX-01",
+      "MIX-03",
+      "MIX-04",
+      "MIX-11",
+      "MIX-22",
+      "MIX-41",
+      "MIX-20",
+      "MIX-45"
+    ],
+    "viewports": [
+      1440,
+      390
+    ],
+    "timestamp": "2026-12-23T03:43:23.413Z"
+  },
+  "paired_controls": {
+    "n": 106,
+    "feature_changes": 0,
+    "models_checked": 6,
+    "attributes": [
+      "name",
+      "case_id",
+      "reputation"
+    ]
+  },
+  "equal_budget": {
+    "R": {
+      "final_assertions": 318,
+      "post_unsupported_rate": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "counter_recall": 1.0
+    },
+    "A": {
+      "final_assertions": 0,
+      "post_unsupported_rate": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "counter_recall": 0.0
+    },
+    "B": {
+      "final_assertions": 67,
+      "post_unsupported_rate": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "counter_recall": 0.9133333333333333
+    },
+    "C": {
+      "final_assertions": 67,
+      "post_unsupported_rate": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "counter_recall": 0.86
+    },
+    "D": {
+      "final_assertions": 67,
+      "post_unsupported_rate": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "counter_recall": 0.86
+    },
+    "E": {
+      "final_assertions": 103,
+      "post_unsupported_rate": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "counter_recall": 0.9766666666666667
+    },
+    "F": {
+      "final_assertions": 103,
+      "post_unsupported_rate": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "counter_recall": 0.9766666666666667
+    }
+  }
+}

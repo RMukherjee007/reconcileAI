@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>ReconcileAI · Independent review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#192239;font:15px/1.5 system-ui}
+header{padding:18px 5%;background:#1b1d39;color:white;display:flex;align-items:center;justify-content:space-between}
+main{max-width:1120px;margin:auto;padding:24px}
+section,details{background:white;border-radius:14px;border:1px solid #dde2ef;padding:22px;margin:14px 0}
+h1,h2,p{margin:0 0 12px}
+h1{font-size:25px}h2{font-size:18px}
+p,small{color:#56637a}small{display:block}
+summary,button{cursor:pointer;font-weight:600}
+button,input,textarea,select{font:inherit;border:1px solid #c9cde2;border-radius:7px;background:white;padding:9px;color:inherit}
+button{padding-inline:15px;font-weight:550}
+button:disabled{opacity:.55}
+.primary{background:#5745c7;color:#fff;border-color:#5745c7}
+.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.flex>b{margin-right:auto}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+.grid section{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 4px;border-bottom:1px solid #edf0f6;overflow-wrap:anywhere}
+th{font-size:12px}
+td+td{text-align:center}
+input[type=checkbox]{accent-color:#5845c3;width:18px;height:18px}
+label{display:block;margin-bottom:16px;font-weight:550}
+textarea,select{width:100%;margin-top:5px;font-weight:400}
+output{display:block;min-height:26px;margin-top:8px;color:#5642b0}
+@media(max-width:850px){.grid{display:block}main{padding:12px}section{padding:14px}}
+</style>
+<header><b>ReconcileAI &nbsp; / &nbsp; Blind review</b><span>Offline · Synthetic cases</span></header>
+<main>
+<section class="flex">
+<b id="count"></b>
+<input id="alias" placeholder="Reviewer alias" aria-label="Reviewer alias" maxlength="32">
+<button id="open" class="primary">Start or resume</button>
+<button id="download" disabled>Export CSV</button>
+</section>
+<details open><summary>Review instructions</summary>
+<p>Use a unique alias and only the evidence shown at the cutoff. Mark the records you need and any that challenge the account under review. A record can serve both purposes.</p>
+<ul>
+<li><b>Specialist</b> means a material conflict remains between sources, or an approved cross-case invoice match needs investigation.</li>
+<li><b>Routine</b> means the ledger and recipient proof are complete and there is no unresolved material conflict.</li>
+<li><b>Indeterminate</b> means missing or ambiguous records prevent assessment.</li>
+</ul>
+<p>Record a short rationale without personal details. Save each decision and export your CSV before closing. Drafts are stored locally by alias when browser storage is available. Use a separate browser profile for an independent reviewer.</p>
+</details>
+<div class="grid">
+<section><h1 id="number"></h1><p id="cutoff"></p>
+<table><thead><tr><th>Record and recording time in UTC</th><th>Required</th><th>Counter</th></tr></thead><tbody id="records"></tbody></table>
+</section>
+<section>
+<h2>Independent assessment</h2>
+<form id="form">
+<label>Queue priority<select id="priority" required>
+<option value="">Choose a priority</option><option value="routine">Routine</option><option value="specialist">Specialist</option><option value="indeterminate">Indeterminate</option>
+</select></label>
+<label>Rationale<textarea id="reason" rows="5" required maxlength="500"></textarea></label>
+<button class="primary" id="save" disabled>Save and continue</button>
+<output id="status" aria-live="polite"></output>
+</form>
+<div class="flex"><button id="prev">Previous</button><button id="next">Next</button></div>
+<small>Navigation discards unsaved edits.</small>
+</section>
+</div>
+</main>
+<script>
+const packets=/*PACKETS*/[];
+const el=id=>document.getElementById(id)
+let index=0,who="",answers={},storage=""
+function draw(){
+ const row=packets[index],answer=answers[row.case]||{}
+ el('count').textContent=Object.keys(answers).length+' of '+packets.length+' saved'
+ el('number').textContent='Case '+(index+1)+' of '+packets.length
+ el('cutoff').textContent='Through '+row.cutoff.slice(0,16).replace('T',' ')+' UTC · Ledger '+(row.ledger_complete?'complete':'partial')
+ el('records').replaceChildren()
+ for(const record of row.evidence){
+   const tr=el('records').insertRow(),cell=tr.insertCell()
+   cell.textContent=record.ref+' · '+record.body
+   const date=document.createElement('small')
+   date.textContent='Recorded '+record.recorded.slice(0,16).replace('T',' ')
+   cell.append(date)
+   for(const type of ['required_refs','counter_refs']){
+     const box=document.createElement('input')
+     box.type='checkbox';box.name=type;box.value=record.ref
+     box.setAttribute('aria-label',type+' '+record.ref)
+     box.checked=(answer[type]||'').split(' ').includes(record.ref)
+     tr.insertCell().append(box)
+   }
+ }
+ el('priority').value=answer.priority||''
+ el('reason').value=answer.reason||''
+ el('prev').disabled=index===0
+ el('next').disabled=index===packets.length-1
+}
+el('open').onclick=()=>{
+ who=el('alias').value.trim()
+ if(!/^[a-zA-Z0-9][\w-]{0,31}$/.test(who)){el('status').textContent='Enter a short alphanumeric reviewer alias.';return}
+ storage='reconcile.v1.'+packets[0].packet_digest+'.'+who
+ try{answers=JSON.parse(localStorage.getItem(storage)||'{}')}catch{answers={}}
+ index=Math.max(0,packets.findIndex(row=>!answers[row.case]))
+ el('open').disabled=el('alias').disabled=true
+ el('save').disabled=el('download').disabled=false
+ el('status').textContent='Reviewer session started.'
+ draw()
+}
+el('prev').onclick=()=>{index--;draw()}
+el('next').onclick=()=>{index++;draw()}
+el('form').onsubmit=e=>{
+ e.preventDefault()
+ if(!who)return
+ const refs=name=>Array.from(document.querySelectorAll('input[name='+name+']:checked'),b=>b.value).join(' ')
+ const required_refs=refs('required_refs'),reason=el('reason').value.trim()
+ if(!required_refs||!reason){el('status').textContent='Select a required source and enter a reason.';return}
+ answers[packets[index].case]={reviewer:who,priority:el('priority').value,required_refs,counter_refs:refs('counter_refs'),reason}
+ try{localStorage.setItem(storage,JSON.stringify(answers));el('status').textContent='Saved on this device.'}
+ catch{el('status').textContent='Saved in this tab only. Export before closing.'}
+ if(index<packets.length-1)index++
+ draw()
+}
+el('download').onclick=()=>{
+ const header=['case','packet_digest','reviewer','priority','required_refs','counter_refs','reason']
+ function field(value){
+    const text=String(value||'').replace(/^[=+@-]/,"'$&")
+    return '"'+text.replaceAll('"','""')+'"'
+ }
+ const lines=packets.map(p=>{const record={...p,...answers[p.case]};return header.map(k=>field(record[k])).join(',')})
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([[header.join(','),...lines].join('\r\n')],{type:'text/csv'}))
+ link.download='review-'+who+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),500)
+}
+draw()
+</script>
+</html>

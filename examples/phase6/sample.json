@@ -1,0 +1,49 @@
+{
+  "execution": "completed",
+  "disposition": "escalate",
+  "reasons": [
+    "delivery_confirmation",
+    "issuer_confirmation",
+    "redirect_authorization"
+  ],
+  "amounts": [
+    {
+      "kind": "captured",
+      "currency": "INR",
+      "minor": 4500000
+    },
+    {
+      "kind": "refunded",
+      "currency": "INR",
+      "minor": 1000000
+    },
+    {
+      "kind": "unrefunded",
+      "currency": "INR",
+      "minor": 3500000
+    },
+    {
+      "kind": "pending",
+      "currency": "INR",
+      "minor": 0
+    },
+    {
+      "kind": "open_chargeback",
+      "currency": "INR",
+      "minor": 0
+    }
+  ],
+  "findings": [
+    "confirmation_absent",
+    "verify_reuse",
+    "destination_mismatch"
+  ],
+  "retrieval": "rules",
+  "policy": [
+    "receipt@1",
+    "review@1",
+    "redirect@1",
+    "filing@1"
+  ],
+  "coverage": "complete"
+}
