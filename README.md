@@ -8,7 +8,15 @@ ReconcileAI helps a financial dispute reviewer reconstruct a payment, compare co
 
 [Run locally](#run-locally) · [Explore a case](#explore-a-case) · [Architecture](#architecture) · [Testing](#testing-and-coverage) · [Performance](#performance-benchmarks) · [AI evaluation](#offline-ai-and-retrieval-results) · [Developer guides](#developer-guides)
 
-![The ReconcileAI reviewer workspace showing a smartphone dispute, payment breakdown, cited findings and outstanding checks](docs/reviewer.png)
+## Editorial workspace
+
+The screenshots show the same smartphone delivery dispute, **RA-4101**. Select either image to inspect the findings, payment flow and outstanding checks at full size.
+
+| Light mode | Dark mode |
+| :---: | :---: |
+| [![Light mode showing the delivery findings and ₹35,000 unrefunded balance](docs/reviewer.png)](docs/reviewer.png) | [![Dark mode showing the same dispute, payment flow and required checks](docs/reviewer-dark.png)](docs/reviewer-dark.png) |
+
+The workspace follows your system theme until you select the sun or moon in the top bar. Your browser remembers that choice.
 
 ## The problem
 
