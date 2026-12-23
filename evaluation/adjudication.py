@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 
 from backend.runtime import digest
@@ -43,15 +44,34 @@ def import_sheet(packets, path):
     reader = None
     seen = set()
     with Path(path).open(newline="", encoding="utf-8-sig") as f:
-        for row in csv.DictReader(f):
+        rows = csv.DictReader(f, strict=True)
+        columns = {
+            "case",
+            "packet_digest",
+            "reviewer",
+            "priority",
+            "required_refs",
+            "counter_refs",
+            "reason",
+        }
+        header = rows.fieldnames or []
+        if len(header) != len(columns) or set(header) != columns:
+            raise ValueError("Expected the seven unique review template columns")
+        for row in rows:
+            if None in row or None in row.values():
+                raise ValueError(f"Invalid column count on line {rows.line_num}")
             key = row["case"]
             if key not in packets or key in seen or row["packet_digest"] != digest(packets[key]):
                 raise ValueError("Duplicate, foreign or changed record")
             seen.add(key)
             if not row["priority"]:
+                if any(row[k].strip() for k in columns - {"case", "packet_digest"}):
+                    raise ValueError(f"Missing priority for partially filled case {key}")
                 continue
             who = row["reviewer"].strip()
-            if not who or (reader is not None and reader != who):
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,31}", who) or (
+                reader is not None and reader != who
+            ):
                 raise ValueError("One reviewer per sheet")
             reader = who
             if row["priority"] not in CHOICES or not row["reason"].strip():
@@ -62,13 +82,15 @@ def import_sheet(packets, path):
             if not required or not (counter | required) <= allowed:
                 raise ValueError("Invalid citation")
             reviews[key] = (row["priority"], sorted(required), sorted(counter))
+    if not reviews:
+        raise ValueError("Expected at least one completed review per sheet")
     return reader, reviews
 
 
 def compare_reviews(packets, sheets):
     if len(sheets) not in (1, 2):
         raise ValueError("Expected one or two sheets")
-    if len({x[0] for x in sheets}) != len(sheets):
+    if len({x[0].strip().casefold() for x in sheets}) != len(sheets):
         raise ValueError("Reviewer must be independent")
     accepted = {}
     conflicts = []
@@ -100,7 +122,10 @@ def main():
     parser.add_argument("sheets", nargs="+", type=Path)
     args = parser.parse_args()
     packets = {p["case"]: p for p in json.loads((ROOT / "review/phase7/packets.json").read_text())}
-    data = compare_reviews(packets, [import_sheet(packets, p) for p in args.sheets])
+    try:
+        data = compare_reviews(packets, [import_sheet(packets, p) for p in args.sheets])
+    except (csv.Error, ValueError) as exc:
+        parser.error(str(exc))
     report = ROOT / "reports" / "reviews" / (digest(data) + ".json")
     report.parent.mkdir(exist_ok=True, parents=True)
     if not report.exists():

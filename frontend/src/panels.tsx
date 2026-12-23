@@ -1,15 +1,12 @@
+import { Amount, Payments, money } from "./payment";
+import { Theme } from "./appearance";
 import { useEffect, useState, useRef, ReactNode } from "react";
 import {
   X,
-  AlertTriangle,
-  FileQuestion,
   ArrowUpRight,
-  CheckCircle2,
   FileText,
   ClipboardList,
   ArrowRight,
-  MapPin,
-  Copy,
   ReceiptText,
 } from "lucide-react";
 
@@ -42,7 +39,7 @@ export type Detail = Item & {
     time: string;
   }[];
 };
-type Amount = { kind: string; minor: number; currency: string; leg: string };
+
 type Event = {
   kind: string;
   ref: string;
@@ -133,16 +130,6 @@ export const date = (s: string) =>
         timeZone: "UTC",
       })
     : "Unknown";
-export const money = (n: number, currency = "INR") =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency,
-    minimumFractionDigits: 0,
-    maximumFractionDigits: currency === "KWD" ? 3 : 2,
-  }).format(
-    n /
-      (["JPY", "KRW"].includes(currency) ? 1 : currency === "KWD" ? 1000 : 100),
-  );
 export const requests: Record<string, string> = {
   delivery_confirmation: "Proof of delivery",
   issuer_confirmation: "Invoice ownership confirmation",
@@ -199,7 +186,16 @@ export function Dialog({
     return () => node.close();
   }, []);
   return (
-    <dialog ref={ref} onCancel={close} aria-label={name}>
+    <dialog
+      className={
+        ["Review case", "Evidence sources"].includes(name)
+          ? "drawer"
+          : undefined
+      }
+      ref={ref}
+      onCancel={close}
+      aria-label={name}
+    >
       <header>
         <h2>{name}</h2>
         <button className="icon" aria-label="Close" onClick={close}>
@@ -273,13 +269,13 @@ export function Timeline({ data }: { data: Result }) {
           date(t.occurred),
           date(t.recorded),
           label(t.state),
-          t.amount ? money(t.amount, t.currency) : "—",
+          t.amount != null ? money(t.amount, t.currency) : "—",
         ])}
       />
     </section>
   );
 }
-export function Graph({ data }: { data: Result }) {
+export function Graph({ data, theme }: { data: Result; theme: Theme }) {
   const root = useRef<HTMLDivElement>(null);
   const [error, setError] = useState(false);
   useEffect(() => {
@@ -289,6 +285,8 @@ export function Graph({ data }: { data: Result }) {
       import("cytoscape")
         .then(({ default: cy }) => {
           if (disposed) return;
+          const palette = getComputedStyle(root.current!);
+          const color = (name: string) => palette.getPropertyValue(name).trim();
           const edges = data.graph;
           const instance = cy({
             container: root.current,
@@ -307,19 +305,22 @@ export function Graph({ data }: { data: Result }) {
                 selector: "node",
                 style: {
                   label: "data(label)",
-                  "background-color": "#6554d9",
-                  color: "#2c304a",
+                  "background-color": color("--flow"),
+                  color: color("--text"),
                   "font-size": 13,
                   "text-margin-y": -6,
                 },
               },
               {
                 selector: "edge",
-                style: { "line-color": "#91a3bc", width: 2 },
+                style: { "line-color": color("--muted"), width: 2 },
               },
               {
                 selector: ".possible",
-                style: { "line-style": "dashed", "line-color": "#ca791d" },
+                style: {
+                  "line-style": "dashed",
+                  "line-color": color("--warn"),
+                },
               },
             ],
             layout: {
@@ -340,7 +341,7 @@ export function Graph({ data }: { data: Result }) {
       disposed = true;
       release();
     };
-  }, [data]);
+  }, [data, theme]);
   return (
     <section>
       <h2>Evidence graph</h2>
@@ -472,20 +473,6 @@ export function Overview({
   const amounts = d.report?.amounts || [],
     missing = [...new Set([...d.gaps, ...d.reasons, ...d.issues])];
   const findings = [...d.observations].reverse();
-  const lookup: Record<string, string> = {
-    captured: "Captured",
-    refunded: "Settled refunds",
-    unrefunded: "Unrefunded",
-    pending: "Pending refunds",
-    open_chargeback: "Open chargeback",
-    final_credit: "Final chargeback credit",
-    lost_exposure: "Lost exposure",
-    fees: "Fees",
-    requested: "Requested refunds",
-    refund_reversed: "Reversed refunds",
-    capture_reversed: "Reversed captures",
-  };
-  const legs = [...new Set(amounts.map((a) => a.leg + "/" + a.currency))];
   return (
     <>
       {!d.report && (
@@ -494,28 +481,10 @@ export function Overview({
           records and outstanding checks are available.
         </div>
       )}
-      {legs.map((leg, i) => (
-        <section key={leg} className="amounts">
-          {legs.length > 1 && <small>Payment leg {i + 1}</small>}
-          <div>
-            {Object.entries(lookup).map(([key, l]) => {
-              const a = amounts.find(
-                (a) => a.leg + "/" + a.currency === leg && a.kind === key,
-              );
-              if (!a && key !== "unrefunded") return null;
-              return (
-                <div key={key}>
-                  <span>{l}</span>
-                  <strong className={key === "unrefunded" ? "purple" : ""}>
-                    {a ? money(a.minor, a.currency) : "Withheld"}
-                  </strong>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
       <div className="columns">
+        <div className="flows">
+          <Payments amounts={amounts} />
+        </div>
         <section className="findings">
           <header>
             <h2>
@@ -528,27 +497,9 @@ export function Overview({
           </header>
           {findings.map((f) => {
             const state = f.state || "source_observation";
-            const clear =
-              state.includes("explain") || state.includes("resolved");
-            const Icon = clear
-              ? CheckCircle2
-              : f.reason === "destination_mismatch"
-                ? MapPin
-                : f.reason === "verify_reuse"
-                  ? Copy
-                  : f.reason === "confirmation_absent"
-                    ? FileQuestion
-                    : AlertTriangle;
             return (
               <article key={f.id + f.revision}>
-                <div
-                  className={
-                    "symbol " +
-                    (clear ? "green" : f.refs.length ? "amber" : "gray")
-                  }
-                >
-                  <Icon />
-                </div>
+                <div className="symbol" aria-hidden="true" />
                 <div>
                   <h3>{explanations[f.reason]?.[0] || label(f.reason)}</h3>
                   <p>
@@ -592,7 +543,7 @@ export function Overview({
         <div className="stack">
           <section>
             <h2>
-              <ClipboardList /> Required checks
+              <ClipboardList /> Required checks <small>{missing.length}</small>
             </h2>
             {missing.length ? (
               <>

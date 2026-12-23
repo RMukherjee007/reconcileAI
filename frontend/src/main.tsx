@@ -11,18 +11,21 @@ import {
   FlaskConical,
   GitFork,
   History,
-  Layers,
+  ChevronLeft,
+  CalendarDays,
+  Flag,
   LayoutDashboard,
   Menu,
   PenLine,
   RefreshCw,
   Search,
   ShieldCheck,
-  SquareStack,
   UploadCloud,
   Workflow,
 } from "lucide-react";
 import "@fontsource-variable/inter";
+import { useAppearance } from "./appearance";
+import { Wordmark, Artwork } from "./design";
 import "./style.css";
 import {
   Benchmarks,
@@ -80,6 +83,8 @@ type ErrorItem = {
 const key = () => crypto.randomUUID();
 const path = (id: string) => "/api/cases/" + id;
 function App() {
+  const { theme, control } = useAppearance();
+  const [scope, setScope] = useState("All cases");
   const [actor, setActor] = useState("maya"),
     [id, setId] = useState("RA-4101"),
     [list, setList] = useState<Item[]>([]);
@@ -110,12 +115,18 @@ function App() {
   const assigned =
     detail?.awaiting_reassignment ||
     (detail?.assigned && detail.assigned !== actor);
-  const matches = list.filter((l) =>
-    (l.id + " " + l.title).toLowerCase().includes(search.trim().toLowerCase()),
-  );
+  const matches = list.filter((item) => {
+    if (scope === "Assigned to me" && item.assigned !== actor) return false;
+    if (scope === "Pending" && item.state !== "pending") return false;
+    if (scope === "Second review" && item.state !== "second_review")
+      return false;
+    return (item.id + " " + item.title)
+      .toLowerCase()
+      .includes(search.trim().toLowerCase());
+  });
   const items = missing
     .split(",")
-    .map((x) => x.trim().replaceAll(" ", "_"))
+    .map((x) => x.trim().replace(/\s+/g, "_"))
     .filter(Boolean);
   const invalidItems =
     action === "request_evidence" &&
@@ -207,7 +218,6 @@ function App() {
   }
   useEffect(() => {
     setTab("Overview");
-    setList([]);
     setToast("");
     void refresh(true);
   }, [actor, id]);
@@ -299,6 +309,7 @@ function App() {
     }
   }
   async function compare() {
+    window.scrollTo(0, 0);
     const active = generation.current;
     setTab("Benchmarks");
     setBench(undefined);
@@ -314,6 +325,7 @@ function App() {
     }
   }
   function select(value: string) {
+    window.scrollTo(0, 0);
     setModal("");
     setSearch("");
     if (value === id) {
@@ -327,6 +339,7 @@ function App() {
     }
   }
   function queue() {
+    setScope("All cases");
     setSearch("");
     setModal("Case queue");
   }
@@ -348,66 +361,54 @@ function App() {
     detail && detail.state !== "pending"
       ? label(detail.state)
       : states[d?.disposition || ""] || "Pending";
+  const position = list.findIndex((item) => item.id === id);
+  const previous = list[position - 1];
+  const next = position >= 0 ? list[position + 1] : undefined;
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (
+        !modal &&
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === "k"
+      ) {
+        event.preventDefault();
+        queue();
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, [modal]);
   const menu = (
     <>
-      <div className="brand">
-        <span>
-          <Layers />
-        </span>
-        Reconcile<span>AI</span>
-      </div>
-      <div className="eyebrow">Workspace</div>
       <button
-        className={"nav " + (tab !== "Benchmarks" ? "active" : "")}
+        aria-current={tab !== "Benchmarks" ? "page" : undefined}
         onClick={queue}
       >
-        <Files />
-        Case queue <b>{list.length}</b>
+        <Files /> Case queue <b>{list.length}</b>
       </button>
       <button
-        className={"nav " + (tab === "Benchmarks" ? "active" : "")}
+        aria-current={tab === "Benchmarks" ? "page" : undefined}
         onClick={compare}
       >
-        <ChartColumn />
-        Benchmarks
+        <ChartColumn /> Benchmarks
       </button>
-      <div className="eyebrow">Case shortcuts</div>
-      {list
-        .filter((l) =>
-          [id, "RA-4101", "RA-4103", "RA-4104", "RA-4120", "RA-4145"].includes(
-            l.id,
-          ),
-        )
-        .map((l) => (
-          <button
-            key={l.id}
-            className={"shortcut " + (id === l.id ? "current" : "")}
-            onClick={() => select(l.id)}
-          >
-            <span>{l.title}</span>
-            <small>{l.id}</small>
-          </button>
-        ))}
-      <div className="bottom">
-        <span>
-          <FlaskConical /> Synthetic workspace
-        </span>
-        <button className="profile" onClick={() => setModal("Switch reviewer")}>
-          <b>{actor === "maya" ? "MS" : "NC"}</b>
-          <div>
-            {names[actor]}
-            <small>Case reviewer</small>
-          </div>
-          <ChevronDown />
-        </button>
-      </div>
     </>
   );
+  const profile = (
+    <button
+      className="profile"
+      aria-label={"Switch reviewer, " + names[actor]}
+      onClick={() => setModal("Switch reviewer")}
+    >
+      <b>{actor === "maya" ? "MS" : "NC"}</b>
+      {names[actor]}
+      <ChevronDown />
+    </button>
+  );
   return (
-    <div className="app">
-      <aside>{menu}</aside>
+    <div data-theme={theme} className="app">
       <main>
-        <div className="top">
+        <div className="mast">
           <button
             className="icon mobile"
             aria-label="Navigation"
@@ -415,17 +416,20 @@ function App() {
           >
             <Menu />
           </button>
-          <button onClick={queue}>Cases</button>
-          <ChevronRight />
-          <strong>{tab === "Benchmarks" ? tab : id}</strong>
-          <button className="search" onClick={queue}>
-            <Search />
-            Find a case
-          </button>
-          <span className="system">
-            <i />
-            {error ? "Check access" : "Local demo"}
-          </span>
+          <Wordmark />
+          <div className="workspace">{menu}</div>
+          <div className="mastRight">
+            <button
+              className="icon"
+              aria-label="Find a case"
+              title="Find a case (Ctrl / ⌘ K)"
+              onClick={queue}
+            >
+              <Search />
+            </button>
+            {control}
+            {profile}
+          </div>
         </div>
         <div className="content">
           {toast && (
@@ -449,17 +453,47 @@ function App() {
           )}
           {tab === "Benchmarks" ? (
             <>
-              <h1>Benchmarks</h1>
+              <div className="benchTitle">
+                <button className="text" onClick={() => select(id)}>
+                  <ChevronLeft />
+                  Back to case
+                </button>
+                <h1>Benchmarks</h1>
+              </div>
               {bench && <Benchmarks data={bench} />}
             </>
           ) : (
             detail &&
             !loading && (
               <>
-                <div className="headline">
-                  <div>
-                    <div className="heading">
-                      <h1>{detail.title}</h1>
+                <div className="caseBand">
+                  <div className="artwork" aria-hidden="true">
+                    <Artwork />
+                  </div>
+                  <div className="identity">
+                    <div className="meta">
+                      <button onClick={queue}>Cases</button>
+                      <ChevronRight />
+                      <span>{id}</span>
+                      <div className="pager">
+                        <button
+                          aria-label="Previous case"
+                          disabled={!previous}
+                          onClick={() => select(previous.id)}
+                        >
+                          <ChevronLeft />
+                        </button>
+                        <button
+                          aria-label="Next case"
+                          disabled={!next}
+                          onClick={() => next && select(next.id)}
+                        >
+                          <ChevronRight />
+                        </button>
+                      </div>
+                    </div>
+                    <h1>{detail.title}</h1>
+                    <div className="caseFacts">
                       <span
                         className={
                           "badge " +
@@ -468,14 +502,16 @@ function App() {
                             : "amber")
                         }
                       >
-                        <i />
+                        <Flag />
                         {status}
                       </span>
-                    </div>
-                    <div className="meta">
-                      <span>{id}</span>
+                      {d && (
+                        <span>
+                          <CalendarDays />
+                          As of {date(d.cutoff)}
+                        </span>
+                      )}
                       <span>Version {detail.version}</span>
-                      {d && <span>As of {date(d.cutoff)}</span>}
                       {detail.awaiting_reassignment && (
                         <span>
                           Waiting for independent reviewer reassignment
@@ -485,51 +521,54 @@ function App() {
                         <span>Assigned to {names[detail.assigned]}</span>
                       )}
                     </div>
-                  </div>
-                  <div className="actions">
-                    {run && (
-                      <button
-                        aria-label="Export sanitized summary"
-                        title="Export sanitized summary"
-                        className="outline icon"
-                        onClick={download}
-                      >
-                        <ArrowDownToLine />
-                      </button>
-                    )}
-                    {run ? (
-                      <button
-                        className="primary"
-                        disabled={!!assigned}
-                        onClick={() => openReview()}
-                      >
-                        <PenLine />
-                        {closed ? "Reopen case" : "Review case"}
-                      </button>
-                    ) : (
-                      <button className="primary" onClick={() => start()}>
-                        <RefreshCw />
-                        Investigate
-                      </button>
-                    )}
+                    <div className="actions">
+                      {run && (
+                        <button
+                          aria-label="Export sanitized summary"
+                          title="Export sanitized summary"
+                          className="outline export"
+                          onClick={download}
+                        >
+                          <ArrowDownToLine />
+                          <span>Export</span>
+                        </button>
+                      )}
+                      {run ? (
+                        <button
+                          className="primary"
+                          disabled={!!assigned}
+                          onClick={() => openReview()}
+                        >
+                          <PenLine />
+                          {closed ? "Reopen case" : "Review case"}
+                        </button>
+                      ) : (
+                        <button className="primary" onClick={() => start()}>
+                          <RefreshCw />
+                          Investigate
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
-                <nav>
-                  {tabs.map((t, i) => {
-                    const Icon = icons[i];
-                    return (
-                      <button
-                        key={t}
-                        aria-current={t === tab ? "page" : undefined}
-                        disabled={!d && t !== "History"}
-                        onClick={() => setTab(t)}
-                      >
-                        <Icon />
-                        {t}
-                      </button>
-                    );
-                  })}
-                </nav>
+                <div className="toolbar">
+                  <nav aria-label="Case views">
+                    {tabs.map((t, i) => {
+                      const Icon = icons[i];
+                      return (
+                        <button
+                          key={t}
+                          aria-current={t === tab ? "page" : undefined}
+                          disabled={!d && t !== "History"}
+                          onClick={() => setTab(t)}
+                        >
+                          <Icon />
+                          {t}
+                        </button>
+                      );
+                    })}
+                  </nav>
+                </div>
                 {!d && tab !== "History" && (
                   <section>
                     <h2>New investigation required</h2>
@@ -555,7 +594,9 @@ function App() {
                   />
                 )}
                 {d && tab === "Timeline" && <Timeline data={d} />}
-                {d && tab === "Evidence graph" && <Graph data={d} />}
+                {d && tab === "Evidence graph" && (
+                  <Graph data={d} theme={theme} />
+                )}
                 {d && tab === "Agent trace" && <Trace data={d} />}
                 {tab === "History" && (
                   <>
@@ -634,7 +675,7 @@ function App() {
                 <div className="tools">
                   <span>
                     <ShieldCheck />
-                    Human review only
+                    Local demo · Human review only
                   </span>
                   {detail.can_advance && (
                     <button onClick={() => setModal("Add late evidence")}>
@@ -665,7 +706,14 @@ function App() {
       </main>
       {modal && (
         <Dialog name={modal} close={() => setModal("")}>
-          {modal === "Workspace" && <div className="mobileMenu">{menu}</div>}
+          {modal === "Workspace" && (
+            <div className="mobileMenu">
+              {menu}
+              <span className="mobileDemo">
+                <FlaskConical /> Local demo
+              </span>
+            </div>
+          )}
           {modal === "Case queue" && (
             <>
               <input
@@ -673,8 +721,30 @@ function App() {
                 placeholder="Search by case ID or title"
                 aria-label="Search cases"
                 value={search}
+                onKeyDown={(event) => {
+                  if (
+                    event.key === "Enter" &&
+                    !event.nativeEvent.isComposing &&
+                    matches.length === 1
+                  )
+                    select(matches[0].id);
+                }}
                 onChange={(e) => setSearch(e.target.value)}
               />
+              <select
+                aria-label="Filter cases"
+                value={scope}
+                onChange={(e) => setScope(e.target.value)}
+              >
+                {[
+                  "All cases",
+                  "Pending",
+                  "Assigned to me",
+                  "Second review",
+                ].map((filter) => (
+                  <option key={filter}>{filter}</option>
+                ))}
+              </select>
               <div className="queue">
                 {!!list.length && !matches.length && (
                   <p role="status">
@@ -682,13 +752,15 @@ function App() {
                   </p>
                 )}
                 {matches.map((l) => (
-                  <button key={l.id} onClick={() => select(l.id)}>
-                    <SquareStack />
+                  <button
+                    key={l.id}
+                    aria-current={l.id === id ? "true" : undefined}
+                    onClick={() => select(l.id)}
+                  >
+                    <code>{l.id}</code>
                     <span>
                       {l.title}
-                      <small>
-                        {l.id} · {label(l.state)}
-                      </small>
+                      <small>{label(l.state)}</small>
                     </span>
                     <ChevronRight />
                   </button>
@@ -767,6 +839,7 @@ function App() {
                 );
               }}
             >
+              <h3>{detail.title}</h3>
               <p>
                 {detail.id} · Version {detail.version} · {names[actor]}
               </p>
@@ -795,8 +868,9 @@ function App() {
               {action === "request_evidence" && (
                 <label>
                   Missing items, separated by commas
-                  <input
+                  <textarea
                     required
+                    rows={3}
                     value={missing}
                     aria-invalid={invalidItems}
                     placeholder={requests.delivery_confirmation}
@@ -862,6 +936,9 @@ function App() {
               >
                 Save review
               </button>
+              <p className="reviewNote">
+                Saving records your decision. No funds will move.
+              </p>
             </form>
           )}
         </Dialog>

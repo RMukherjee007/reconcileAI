@@ -235,6 +235,34 @@ class ResearchCases(unittest.TestCase):
             self.assertEqual(a[0], "test")
             with self.assertRaises(ValueError):
                 compare_reviews(cases, [a, a])
+            with self.assertRaisesRegex(ValueError, "independent"):
+                compare_reviews(cases, [a, ("TEST", a[1])])
+            original = sample.copy()
+            for changes in (
+                {"priority": ""},
+                {"reviewer": "bad alias"},
+                dict.fromkeys(
+                    ("reviewer", "priority", "required_refs", "counter_refs", "reason"), ""
+                ),
+            ):
+                sample.update(changes)
+                save()
+                with self.subTest(changes=changes), self.assertRaises(ValueError):
+                    import_sheet(cases, dest)
+                sample.update(original)
+            save()
+            header, record = dest.read_text().splitlines()
+            blank = (folder / "annotations.csv").read_text().splitlines()[2]
+            dest.write_text(header + "\n" + record + "\n" + blank)
+            self.assertEqual(import_sheet(cases, dest), a)
+            for malformed in (header + ",reason", header.replace("reason", "priority"), "case"):
+                dest.write_text(malformed + "\n" + record)
+                with self.assertRaisesRegex(ValueError, "columns"):
+                    import_sheet(cases, dest)
+            for bad_row in (record + ",extra", record.rsplit(",", 1)[0]):
+                dest.write_text(header + "\n" + bad_row)
+                with self.assertRaisesRegex(ValueError, "column count"):
+                    import_sheet(cases, dest)
             sample.update(required_refs="foreign")
             save()
             with self.assertRaises(ValueError):

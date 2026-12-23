@@ -82,7 +82,55 @@ try {
     await click("Save review");
     await page.getByText(/Review saved/).waitFor();
   }
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto(url);
+  await text("₹35,000");
+  const expectMode = async (name) => {
+    await page.locator(`.app[data-theme="${name.toLowerCase()}"]`).waitFor();
+    assert.equal(
+      await button(name + " mode").getAttribute("aria-pressed"),
+      "true",
+    );
+  };
+  await expectMode("Dark");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expectMode("Light");
+  await click("Dark mode");
+  await page.reload();
+  await text("₹35,000");
+  await expectMode("Dark");
+  await click("Ledger view");
+  await text("Payment ledger INR");
+  await text("₹10,000");
+  await click("Flow view");
+  await page.locator(".diagram svg").waitFor();
+  const checkLayout = async () => {
+    await page.locator(".ribbon").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await text("₹35,000");
+    if (page.viewportSize().width <= 740) {
+      const art = await page.locator(".artwork").boundingBox();
+      const facts = await page.locator(".caseFacts").boundingBox();
+      assert.ok(art.y + art.height <= facts.y, "Ribbon overlaps case metadata");
+    }
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      page.viewportSize().width,
+    );
+  };
+  await checkLayout();
+  await click("Find a case");
+  await page.getByLabel("Filter cases").selectOption("Assigned to me");
+  await text("No matching cases. Try a different case ID or title.");
+  await click("Close");
+  assert.ok(await button("Previous case").isDisabled());
+  await click("Next case");
+  await page.locator(".meta").getByText("RA-4102").waitFor();
+  await click("Previous case");
+  await page.locator(".meta").getByText("RA-4101").waitFor();
+  await page.keyboard.press("Control+k");
+  await page.getByLabel("Search cases").fill("RA-4101");
+  await page.getByLabel("Search cases").press("Enter");
   await text("₹35,000");
   if (process.env.CHECK_ALL_CASES === "1") {
     const empty = [];
@@ -137,6 +185,9 @@ try {
   await click("Evidence graph");
   await page.locator("canvas").first().waitFor();
   await text("Possible");
+  await click("Light mode");
+  await expectMode("Light");
+  await page.locator("canvas").first().waitFor();
   await click("Agent trace");
   await text("Verified");
   await click("Overview");
@@ -145,6 +196,14 @@ try {
   await text("No matching cases. Try a different case ID or title.");
   await click("Close");
   await click("Review case");
+  const missing = page.getByLabel("Missing items, separated by commas");
+  assert.ok(
+    await missing.evaluate(
+      (field) =>
+        field.scrollWidth <= field.clientWidth &&
+        field.scrollHeight <= field.clientHeight,
+    ),
+  );
   await page.getByLabel("Rationale").fill("Check the delivery");
   await page.getByLabel("Missing items, separated by commas").fill(" , ");
   assert.ok(await button("Save review").isDisabled());
@@ -187,7 +246,7 @@ try {
   await select("RA-4145");
   await save("second_review");
   await text("Assigned to Noah Chen");
-  await page.locator("aside .profile").click();
+  await click("Switch reviewer, Maya Shah");
   await click("Noah Chen");
   await button("Review case").waitFor();
   await save("accept");
@@ -234,6 +293,9 @@ try {
     await page.evaluate(() => document.documentElement.scrollWidth),
     390,
   );
+  await click("Dark mode");
+  await expectMode("Dark");
+  await checkLayout();
   await page.screenshot({ path: join(dir, "mobile.png"), fullPage: true });
   await click("Navigation");
   await page.keyboard.press("Escape");
