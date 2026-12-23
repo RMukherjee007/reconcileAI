@@ -4,7 +4,7 @@
 
 ## Scope and verification
 
-Reviewed the [implementation plan](../README.md#2-implementation-work-packages), [architecture](../docs/ARCHITECTURE.md), phase notes, [catalogue](../docs/SCENARIOS.md), [validation protocol](../docs/VALIDATION.md), migrations, simulator, Python services, review UI, offline research, tests and CI. I treated the earlier decision to use synthetic results and reserve the human sample as intentional.
+Reviewed the [implementation plan](../docs/IMPLEMENTATION_PLAN.md#2-implementation-work-packages), [architecture](../docs/ARCHITECTURE.md), phase notes, [catalogue](../docs/SCENARIOS.md), [validation protocol](../docs/VALIDATION.md), migrations, simulator, Python services, review UI, offline research, tests and CI. I treated the earlier decision to use synthetic results and reserve the human sample as intentional.
 
 | Check | Result |
 | --- | --- |
