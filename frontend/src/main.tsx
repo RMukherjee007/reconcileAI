@@ -107,7 +107,21 @@ function App() {
   const closed =
     !!detail &&
     !["pending", "reopened", "second_review"].includes(detail.state);
-  const assigned = detail?.assigned && detail.assigned !== actor;
+  const assigned =
+    detail?.awaiting_reassignment ||
+    (detail?.assigned && detail.assigned !== actor);
+  const matches = list.filter((l) =>
+    (l.id + " " + l.title).toLowerCase().includes(search.trim().toLowerCase()),
+  );
+  const items = missing
+    .split(",")
+    .map((x) => x.trim().replaceAll(" ", "_"))
+    .filter(Boolean);
+  const invalidItems =
+    action === "request_evidence" &&
+    (!items.length ||
+      items.length > 15 ||
+      items.some((x) => !/^[-.:_\p{L}\p{N}]{1,100}$/u.test(x)));
   async function api<T>(url: string, data?: object): Promise<T> {
     const response = await fetch(url, {
       method: data ? "POST" : "GET",
@@ -137,8 +151,11 @@ function App() {
     setDetail(undefined);
     setFeedback([]);
     setList([]);
+    const active = generation.current;
     void api<Item[]>("/api/cases")
-      .then(setList)
+      .then((rows) => {
+        if (active === generation.current) setList(rows);
+      })
       .catch(() => {});
     setModal("");
     setError(e instanceof Error ? e.message : "Unable to load workspace.");
@@ -155,6 +172,7 @@ function App() {
       if (active !== generation.current) return;
       token.current = session.token;
       let status = await api<Detail>(path(id));
+      if (active !== generation.current) return;
       if (!status.latest && init && status.runs.length === 0) {
         const first = await api<Run>(path(id) + "/investigations", {
           key: "initial-" + id,
@@ -162,7 +180,9 @@ function App() {
         });
         if (!first.run)
           throw Error("Evidence changed. Refresh to investigate again.");
+        if (active !== generation.current) return;
         status = await api<Detail>(path(id));
+        if (active !== generation.current) return;
       }
       const latest = status.runs.find((r) => r.id === status.latest);
       const [cases, errors, record] = await Promise.all([
@@ -221,16 +241,18 @@ function App() {
   async function mutate(route: string, data: object, message: string) {
     if (loading) return;
     setLoading(true);
-    generation.current++;
+    const active = ++generation.current;
     setToast("");
     try {
       const reply = await api<{ status?: string }>(path(id) + route, data);
+      if (active !== generation.current) return;
       if (reply.status === "superseded")
         throw Error("Superseded by new evidence. Refresh the case.");
       setToast(message);
       setTab("Overview");
       await refresh();
     } catch (e) {
+      if (active !== generation.current) return;
       fail(e);
       setLoading(false);
     }
@@ -247,14 +269,22 @@ function App() {
               : "request_evidence"),
     );
     setMissing(
-      [...new Set([...(d?.gaps || []), ...(d?.reasons || [])])].join(", "),
+      [
+        ...new Set([
+          ...(d?.gaps || []),
+          ...(d?.reasons || []),
+          ...(d?.issues || []),
+        ]),
+      ].join(", "),
     );
     setModal("Review case");
   }
   async function download() {
     if (!run) return;
+    const active = generation.current;
     try {
       const payload = await api(path(id) + "/reports/" + run.run + "/export");
+      if (active !== generation.current) return;
       const link = document.createElement("a");
       link.href = URL.createObjectURL(
         new Blob([JSON.stringify(payload, null, 2)], {
@@ -265,16 +295,19 @@ function App() {
       link.click();
       URL.revokeObjectURL(link.href);
     } catch (e) {
-      fail(e);
+      if (active === generation.current) fail(e);
     }
   }
   async function compare() {
+    const active = generation.current;
     setTab("Benchmarks");
     setBench(undefined);
     setModal("");
     try {
-      setBench(await api<Benchmark>("/api/benchmark"));
+      const results = await api<Benchmark>("/api/benchmark");
+      if (active === generation.current) setBench(results);
     } catch {
+      if (active !== generation.current) return;
       setToast(
         "Benchmark unavailable. Run the local evaluation to publish metrics.",
       );
@@ -286,7 +319,12 @@ function App() {
     if (value === id) {
       setTab("Overview");
       void refresh(true);
-    } else setId(value);
+    } else {
+      generation.current++;
+      setRun(undefined);
+      setDetail(undefined);
+      setId(value);
+    }
   }
   function queue() {
     setSearch("");
@@ -438,6 +476,11 @@ function App() {
                       <span>{id}</span>
                       <span>Version {detail.version}</span>
                       {d && <span>As of {date(d.cutoff)}</span>}
+                      {detail.awaiting_reassignment && (
+                        <span>
+                          Waiting for independent reviewer reassignment
+                        </span>
+                      )}
                       {detail.assigned && (
                         <span>Assigned to {names[detail.assigned]}</span>
                       )}
@@ -593,22 +636,27 @@ function App() {
                     <ShieldCheck />
                     Human review only
                   </span>
-                  <button onClick={() => setModal("Add late evidence")}>
-                    <UploadCloud />
-                    Late evidence
-                  </button>
-                  {run && !closed && !detail.assigned && (
-                    <>
-                      <button onClick={() => start(true)}>
-                        <History />
-                        Replay
-                      </button>
-                      <button onClick={() => start()}>
-                        <RefreshCw />
-                        Run again
-                      </button>
-                    </>
+                  {detail.can_advance && (
+                    <button onClick={() => setModal("Add late evidence")}>
+                      <UploadCloud />
+                      Late evidence
+                    </button>
                   )}
+                  {run &&
+                    !closed &&
+                    !detail.assigned &&
+                    !detail.awaiting_reassignment && (
+                      <>
+                        <button onClick={() => start(true)}>
+                          <History />
+                          Replay
+                        </button>
+                        <button onClick={() => start()}>
+                          <RefreshCw />
+                          Run again
+                        </button>
+                      </>
+                    )}
                 </div>
               </>
             )
@@ -628,24 +676,23 @@ function App() {
                 onChange={(e) => setSearch(e.target.value)}
               />
               <div className="queue">
-                {list
-                  .filter((l) =>
-                    (l.id + " " + l.title)
-                      .toLowerCase()
-                      .includes(search.toLowerCase()),
-                  )
-                  .map((l) => (
-                    <button key={l.id} onClick={() => select(l.id)}>
-                      <SquareStack />
-                      <span>
-                        {l.title}
-                        <small>
-                          {l.id} · {label(l.state)}
-                        </small>
-                      </span>
-                      <ChevronRight />
-                    </button>
-                  ))}
+                {!!list.length && !matches.length && (
+                  <p role="status">
+                    No matching cases. Try a different case ID or title.
+                  </p>
+                )}
+                {matches.map((l) => (
+                  <button key={l.id} onClick={() => select(l.id)}>
+                    <SquareStack />
+                    <span>
+                      {l.title}
+                      <small>
+                        {l.id} · {label(l.state)}
+                      </small>
+                    </span>
+                    <ChevronRight />
+                  </button>
+                ))}
                 {!list.length && (
                   <button onClick={() => refresh()}>Reload cases</button>
                 )}
@@ -659,7 +706,13 @@ function App() {
                 key={a}
                 onClick={() => {
                   setModal("");
-                  setActor(a);
+                  if (actor !== a) {
+                    generation.current++;
+                    setList([]);
+                    setDetail(undefined);
+                    setRun(undefined);
+                    setActor(a);
+                  }
                 }}
               >
                 {name} {actor === a ? " · current" : ""}
@@ -708,13 +761,7 @@ function App() {
                     reason,
                     category,
                     replacement: action === "override" ? replacement : null,
-                    missing:
-                      action === "request_evidence"
-                        ? missing
-                            .split(",")
-                            .map((x) => x.trim().replaceAll(" ", "_"))
-                            .filter(Boolean)
-                        : [],
+                    missing: action === "request_evidence" ? items : [],
                   },
                   "Review saved. No funds moved.",
                 );
@@ -751,9 +798,17 @@ function App() {
                   <input
                     required
                     value={missing}
+                    aria-invalid={invalidItems}
                     placeholder={requests.delivery_confirmation}
                     onChange={(e) => setMissing(e.target.value)}
                   />
+                  {invalidItems && (
+                    <small>
+                      Enter 1–15 comma-separated items, each up to 100
+                      characters. Use letters, numbers, spaces, periods,
+                      underscores, colons or hyphens.
+                    </small>
+                  )}
                 </label>
               )}
               {action === "override" && (
@@ -798,7 +853,12 @@ function App() {
               </label>
               <button
                 className="primary wide"
-                disabled={loading || reason.trim().length < 3 || !!assigned}
+                disabled={
+                  loading ||
+                  invalidItems ||
+                  reason.trim().length < 3 ||
+                  !!assigned
+                }
               >
                 Save review
               </button>

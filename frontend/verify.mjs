@@ -1,6 +1,6 @@
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
-import { mkdtemp, writeFile, readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, writeFile, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import assert from "node:assert/strict";
@@ -60,7 +60,10 @@ try {
     viewport: { width: 1440, height: 1000 },
   });
   const errors = [];
-  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("pageerror", (e) => {
+    console.error(e);
+    errors.push(e.message);
+  });
   page.setDefaultTimeout(6500);
   const button = (name) => page.getByRole("button", { name, exact: true });
   const click = async (name) => button(name).click();
@@ -81,9 +84,51 @@ try {
   }
   await page.goto(url);
   await text("₹35,000");
+  if (process.env.CHECK_ALL_CASES === "1") {
+    const empty = [];
+    for (let n = 1; n <= 45; n++) {
+      const id = "RA-" + (4100 + n);
+
+      if (n !== 1) await select(id);
+      await button("Review case").waitFor();
+      for (const chip of await page.locator(".chips button").all()) {
+        await chip.click();
+        const dialog = page.getByRole("dialog");
+        if (!(await dialog.locator("tbody tr").count()))
+          empty.push([id, await chip.textContent()]);
+        await click("Close");
+      }
+      for (const tab of [
+        "Timeline",
+        "Evidence graph",
+        "Agent trace",
+        "History",
+        "Overview",
+      ])
+        await click(tab);
+    }
+    console.log("45 reviewer cases checked. Unresolved source links", empty);
+    assert.deepEqual(empty, []);
+    await select("RA-4101");
+  }
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(dir, "desktop.png"), fullPage: true });
   console.log("Screenshots", dir);
+  const summaryDownload = page.waitForEvent("download");
+  await click("Export sanitized summary");
+  const summary = JSON.parse(
+    await readFile(await (await summaryDownload).path(), "utf8"),
+  );
+  assert.equal(
+    summary.amounts.find((a) => a.kind === "unrefunded").minor,
+    3500000,
+  );
+  assert.ok(!("run" in summary || "trace" in summary || "history" in summary));
+  await click("Replay");
+  await page.getByText(/Replay complete/).waitFor();
+  await click("History");
+  await text("Compatible");
+  await click("Overview");
   await click("Carrier · S1");
   await text("Evidence sources");
   await page.keyboard.press("Escape");
@@ -95,6 +140,15 @@ try {
   await click("Agent trace");
   await text("Verified");
   await click("Overview");
+  await click("Find a case");
+  await page.getByLabel("Search cases").fill("unknown-case");
+  await text("No matching cases. Try a different case ID or title.");
+  await click("Close");
+  await click("Review case");
+  await page.getByLabel("Rationale").fill("Check the delivery");
+  await page.getByLabel("Missing items, separated by commas").fill(" , ");
+  assert.ok(await button("Save review").isDisabled());
+  await click("Close");
   await save("request_evidence");
   await click("History");
   await text("Checked primary documents");
@@ -106,12 +160,17 @@ try {
   await text("Ready for review");
   await click("History");
   await text("Superseded");
+  assert.equal(await button("Late evidence").count(), 0);
   await select("RA-4104");
   await text("Authorized destination");
   await save("override");
   await text("Overridden");
   await select("RA-4111");
   await text("Conflicting provenance");
+  await click("Merchant · A");
+  await text("Document v1");
+  assert.equal(await page.getByRole("dialog").locator("tbody tr").count(), 2);
+  await click("Close");
   await text("Possible invoice reuse");
   await select("RA-4122");
   await page
@@ -201,11 +260,13 @@ try {
   assert.equal(csv.split("\n").length, 101);
   assert.match(csv, /browser-test.*indeterminate.*Test only/);
   assert.deepEqual(errors, []);
+  await mkdir("../reports", { recursive: true });
   await writeFile(
     "../reports/browser.json",
     JSON.stringify({
       passed: true,
       offlineReviewForm: true,
+      allCaseWalkthrough: process.env.CHECK_ALL_CASES === "1",
       chrome: browser.version(),
       cases: [
         "MIX-01",

@@ -196,6 +196,8 @@ class Store:
                     for j in d["jobs"].values()
                 ],
                 "projection_pending": bool(d["outbox"]),
+                "can_advance": d["source"]["stage"] < 1,
+                "awaiting_reassignment": bool(d.get("independent_of") and not d["assigned"]),
             }
 
     def change(self, d, revision):

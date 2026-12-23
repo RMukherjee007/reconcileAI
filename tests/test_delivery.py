@@ -407,6 +407,9 @@ class DeliveryCases(unittest.TestCase):
         r = self.result(11)
         self.assertIn("verify_reuse", observations(r))
         self.assertIn("original_source", r["reasons"])
+        provenance = next(o for o in r["observations"] if o["reason"] == "conflicting_provenance")
+        self.assertEqual(set(provenance["refs"]), {"A", "B"})
+        self.assertTrue(set(provenance["refs"]) <= {d["ref"] for d in r["documents"]})
         self.assertNotIn("restricted-owner", json.dumps(r))
 
     def test_MIX_12(self):
@@ -496,6 +499,7 @@ class DeliveryCases(unittest.TestCase):
         path = "/reports/" + r["latest"]
         self.request(25, path, actor="noah")
         self.request(25, "/restrict/noah", {"reason": "Revoke grant"}, "admin")
+        self.assertTrue(self.request(25)["awaiting_reassignment"])
         self.request(25, path, actor="noah", status=403)
         self.assertEqual(self.store.audit[-1]["event"], "read_denied")
 

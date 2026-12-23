@@ -218,6 +218,7 @@ def perform(
         )
     result["documents"] = [
         {
+            "ref": ref,
             "id": digest([case, ref]),
             "version": a.version,
             "source": a.source,

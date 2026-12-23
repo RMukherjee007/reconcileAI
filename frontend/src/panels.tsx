@@ -23,6 +23,8 @@ export type Item = {
   assigned: string | null;
 };
 export type Detail = Item & {
+  can_advance: boolean;
+  awaiting_reassignment: boolean;
   history: {
     at: string;
     reason: string;
@@ -87,6 +89,12 @@ export type Result = {
   issues: string[];
   gaps: string[];
   timeline: Event[];
+  documents: {
+    ref: string;
+    source: string;
+    version: number;
+    recorded: string;
+  }[];
   graph: Relation[];
   retrieval: string;
   observations: Finding[];
@@ -553,6 +561,8 @@ export function Overview({
                         <FileText />
                         {label(
                           d.timeline.find((t) => t.ref === ref)?.source ||
+                            d.documents.find((doc) => doc.ref === ref)
+                              ?.source ||
                             "record",
                         )}{" "}
                         · {ref}
@@ -630,7 +640,13 @@ export function Sources({ data, f }: { data: Result; f: Finding | null }) {
           <p>{explanations[f.reason]?.[0] || label(f.reason)}</p>
           <Table
             head={["Ref", "Source", "Event", "Recorded"]}
-            rows={data.timeline
+            rows={[
+              ...data.timeline,
+              ...data.documents.map((doc) => ({
+                ...doc,
+                kind: "Document v" + doc.version,
+              })),
+            ]
               .filter((t) => f.refs.includes(t.ref))
               .map((t) => [
                 t.ref,

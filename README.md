@@ -142,7 +142,7 @@ A **version** identifies the evidence snapshot. A **revision** tracks changes to
 
 The [saved verification run](audit/verification.json) passed **417 Python tests**, including 17 cross-phase regressions. The [scenario catalogue](docs/SCENARIOS.md) tracks 280 functional scenarios and 20 research checks. These counts overlap with the tests. They measure scenario coverage, not statement or branch coverage.
 
-Chrome checks cover eight case walkthroughs, desktop and narrow layouts, keyboard interaction, stale writes and the offline review form. The [audit](audit/PHASES_1_TO_7.md) explains the failure cases that motivated the hardening work. Compare the [original observations](audit/observations.json) with the [post-fix results](audit/phase8.json).
+Chrome checks cover eight case walkthroughs, desktop and narrow layouts, keyboard interaction, JSON export, replay, stale writes and the offline review form. To also open every tab and check finding links across all 45 synthetic cases, run `CHECK_ALL_CASES=1 npm --prefix frontend test` after building the client. The browser suite uses a temporary store. The [audit](audit/PHASES_1_TO_7.md) explains the failure cases that motivated the hardening work. Compare the [original observations](audit/observations.json) with the [post-fix results](audit/phase8.json).
 
 ### Offline research
 
