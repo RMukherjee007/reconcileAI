@@ -1,10 +1,12 @@
 # ReconcileAI
 
+[![GitHub Actions · ReconcileAI verification](https://github.com/RMukherjee007/reconcileAI/actions/workflows/phase1.yml/badge.svg?branch=main)](https://github.com/RMukherjee007/reconcileAI/actions/workflows/phase1.yml)
+
 ReconcileAI helps a financial dispute reviewer reconstruct a payment, compare conflicting accounts and decide what evidence to request next. It combines a deterministic ledger with a LangGraph investigation workflow and a React workspace where reviewers can inspect the sources behind each finding.
 
 **Synthetic data only.** A human owns the decision. The application cannot transfer funds, issue refunds or initiate chargebacks.
 
-[Run locally](#run-locally) · [Explore a case](#explore-a-case) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Developer guides](#developer-guides)
+[Run locally](#run-locally) · [Explore a case](#explore-a-case) · [Architecture](#architecture) · [Testing](#testing-and-coverage) · [Performance](#performance-benchmarks) · [AI evaluation](#offline-ai-and-retrieval-results) · [Developer guides](#developer-guides)
 
 ![The ReconcileAI reviewer workspace showing a smartphone dispute, payment breakdown, cited findings and outstanding checks](docs/reviewer.png)
 
@@ -97,7 +99,7 @@ flowchart TD
     Review --> UI
 ```
 
-The diagram shows data dependencies. The planner selects eligible tools dynamically. The reviewer acts through the API after the investigation returns.
+The diagram shows data dependencies across nine LangGraph stages and the surrounding review service. The planner selects eligible tools dynamically. The reviewer acts through the API after the investigation returns.
 
 | Component | Responsibility |
 | --- | --- |
@@ -138,21 +140,112 @@ A **version** identifies the evidence snapshot. A **revision** tracks changes to
 
 ## Evaluation
 
-### Engineering checks
+The [measurement snapshot](audit/readme-metrics.json) covers [`fb0bbe7`](https://github.com/RMukherjee007/reconcileAI/commit/fb0bbe7bfd54eaa6c39770789926f1185b7b3ac0). The badge above tracks the latest workflow on `main`. The measurements below come from local runs with synthetic data.
 
-The [saved verification run](audit/verification.json) passed **417 Python tests**, including 17 cross-phase regressions. The [scenario catalogue](docs/SCENARIOS.md) tracks 280 functional scenarios and 20 research checks. These counts overlap with the tests. They measure scenario coverage, not statement or branch coverage.
+### Testing and coverage
 
-Chrome checks cover eight case walkthroughs, desktop and narrow layouts, keyboard interaction, JSON export, replay, stale writes and the offline review form. To also open every tab and check finding links across all 45 synthetic cases, run `CHECK_ALL_CASES=1 npm --prefix frontend test` after building the client. The browser suite uses a temporary store. The [audit](audit/PHASES_1_TO_7.md) explains the failure cases that motivated the hardening work. Compare the [original observations](audit/observations.json) with the [post-fix results](audit/phase8.json).
+| Check | Verified result |
+| --- | --- |
+| [Full Python suite](evaluation/check.py) | **417/417 passed** in 74.783 seconds, including 400 discovery tests, 14 additional integration checks and 3 research checks |
+| [Scenario catalogue](docs/SCENARIOS.md) | **300/300 passed** across 280 functional scenarios and 20 research checks |
+| [Hardening regressions](tests/test_phase8.py) | 17 passed, included in the Python total |
+| [Chrome walkthrough](frontend/verify.mjs) | All 45 demo cases opened with zero unresolved finding links. Eight focused workflows also cover review decisions, export, replay, stale writes and the offline form. Viewport widths tested were 1440 and 390 pixels. |
 
-### Offline research
+The catalogue maps scenarios to tests, so its counts overlap with the suite. **Backend code coverage** was measured separately with coverage.py 7.18.0 and branch tracking on the 400 discovery tests. The additional integration checks and the TypeScript client are outside that measurement.
 
-The [population generator](simulator/population.py) creates a synthetic research cohort of 50,000 transactions, 2,000 disputes and 14,320 documents. The study reserves 100 blind packets for independent review and automatically scores 200 separate test disputes.
+| Metric | Covered | Total | Coverage |
+| --- | ---: | ---: | ---: |
+| Statements | 3,301 | 3,965 | 83.25346784363178% |
+| Branches | 1,346 | 1,698 | 79.26972909305064% |
+| Combined | 4,647 | 5,663 | 82.05897933957266% |
 
-The [retrieval experiment](evaluation/research/arms.py) compares seven configurations. In the [equal-budget results](audit/verification.json), temporal graph retrieval recovered a larger share of evidence challenging the non-receipt complaint than hybrid search. It published 103 assertions. All 103 passed the synthetic support checks. This measures the assertions that survived verification. It does not establish that the system answered every case correctly.
+<details>
+<summary>Reproduce coverage and the full case walkthrough</summary>
 
-The [queue experiments](evaluation/research/queue.py) compare logistic regression, random forest, XGBoost and three graph neural networks. The [text experiments](evaluation/research/text.py) compare zero-shot, few-shot and fine-tuned classification. These models remain offline. The default workflow retains deterministic investigation and human queue ownership.
+After installing the project dependencies and building the client, run these commands from the repository root. The temporary directory keeps the coverage dependency and output outside the project environment.
 
-**Independent human assessment is pending.** The [blind review kit](review/phase7/README.md) contains the rubric, frozen packets and instructions for recording disagreements. Synthetic results do not establish real-world dispute accuracy or financial impact.
+```sh
+covdir=$(mktemp -d)
+uv pip install --target "$covdir" coverage==7.18.0
+(
+  export PYTHONPATH="$covdir" COVERAGE_FILE="$covdir/.coverage"
+  .venv/bin/python -m coverage run --branch --source=backend -m unittest discover
+  .venv/bin/python -m coverage json -o "$covdir/coverage.json"
+)
+CHECK_ALL_CASES=1 npm --prefix frontend test
+```
+
+The browser suite uses a temporary store. The [audit](audit/PHASES_1_TO_7.md) explains the original failures. Compare the [original observations](audit/observations.json) with the [post-fix results](audit/phase8.json).
+
+</details>
+
+### Performance benchmarks
+
+The local benchmark used FastAPI's in-process test client, PostgreSQL, Neo4j, embedded Qdrant, MiniLM hybrid retrieval and a scripted reporter. Each investigation used a fresh request key. These results exclude public network latency and generative model inference.
+
+**Sequential latency.** After warming five cases and running the concurrency tests, 100 sequential investigations across RA-4104 through RA-4108 completed successfully.
+
+| Mean | P50 | P95 | P99 |
+| ---: | ---: | ---: | ---: |
+| 119.89139959 ms | 79.870416 ms | 323.460583 ms | 338.345208 ms |
+
+**Throughput.** Each client repeatedly investigated its own case for 10 seconds. Only requests completed inside the window count. The short samples describe local behavior under load and do not establish sustained capacity.
+
+| Concurrent clients | Completed | Investigations per second | P95 latency |
+| ---: | ---: | ---: | ---: |
+| 1 | 86 | 8.6 | 227.105458 ms |
+| 5 | 117 | 11.7 | 611.217417 ms |
+
+<details>
+<summary>Separate full-suite benchmark with stage timings</summary>
+
+The [suite benchmark](evaluation/delivery.py) recorded 20 warm requests per configuration. Each entry is **P95 / P99 in milliseconds**. The P99 is the largest observation in each sample. Stage percentiles are computed independently and cannot be added to reconstruct total latency.
+
+| Stage | 1 client | 5 clients |
+| --- | ---: | ---: |
+| Ledger | 0.116 / 0.121 | 0.189 / 0.248 |
+| Graph | 9.384 / 11.198 | 7.015 / 7.173 |
+| Retrieval | 5.012 / 5.114 | 5.175 / 5.293 |
+| Metadata | 3.616 / 3.77 | 12.374 / 12.965 |
+| Scripted reporter | 0.22 / 0.227 | 3.9 / 12.977 |
+| Queue and HTTP | 6.632 / 6.748 | 22.683 / 31.542 |
+| **Total investigation** | 70.714 / 72.782 | 366.921 / 374.423 |
+
+End-to-end warm P50 was 53.259 ms with one client and 231.81 ms with five. The projection rebuild checks completed one request at 54.984 ms and five concurrent requests with a median of 290.688 ms. These samples are too small for reliable tail estimates.
+
+</details>
+
+### Offline AI and retrieval results
+
+The [research cohort](evaluation/research/population.py) contains **50,000 transactions, 2,000 disputes, 14,320 documents and 18,542 observations** across 5,000 customers and 500 merchants. The experiment allocated 1,200 disputes to training, 300 to validation, 200 to calibration, 200 to automated testing and 100 to blind review.
+
+The [seven-way comparison](evaluation/research/arms.py) evaluated 200 test disputes with three seeds per configuration. The table shows the equal-budget experiment. Counterevidence recall measures how much available evidence challenging the non-receipt complaint was retrieved.
+
+| Configuration | Counterevidence recall | Published assertions across 600 trials |
+| --- | ---: | ---: |
+| R · Deterministic reference | 1.0 | 318 |
+| A · Initial packet | 0.0 | 0 |
+| B · Vector | 0.9133333333333333 | 67 |
+| C · Hybrid | 0.86 | 67 |
+| D · Graph | 0.86 | 67 |
+| E · Temporal graph | 0.9766666666666667 | 103 |
+| F · Temporal graph with critic | 0.9766666666666667 | 103 |
+
+The deterministic reference can inspect all eligible evidence. Among the retrieval variants, **temporal graph retrieval improved counterevidence recall from 0.86 to 0.9766666666666667** over hybrid search. Its evidence recall was 0.8804166666666666, mean reciprocal rank was 0.925 and nDCG was 0.8629787451412515.
+
+| Temporal graph result | Value |
+| --- | --- |
+| Alert precision / recall / F1 | 1.0 / 0.544973544973545 / 0.7054794520547946 |
+| Unsupported assertions before verification | 346 of 449 |
+| Unsupported assertions after verification | 0 of 103 |
+| Citation precision / recall | 1.0 / 1.0 across 206 citation pairs |
+| Selective accuracy / recommendation coverage | 1.0 / 0.17166666666666666 |
+
+Only 103 of 600 trials produced a published recommendation. The remaining trials ended in abstention. The grounding scores apply to published assertions under the synthetic scoring rules.
+
+The [queue experiments](evaluation/research/queue.py) evaluated logistic regression, random forest, XGBoost and three graph neural networks. Changing excluded metadata in 106 paired cases produced zero feature changes across the six-model check. The [text experiments](evaluation/research/text.py) compared zero-shot, four-shot and fine-tuned classification on six categories. These models remain offline.
+
+**Independent human assessment is pending.** The [blind review kit](review/phase7/README.md) contains the rubric and frozen packets. All 20 policy scenarios passed, but independently labeled policy accuracy, human-rated faithfulness and real-world financial impact remain unmeasured.
 
 ## Run the checks
 
